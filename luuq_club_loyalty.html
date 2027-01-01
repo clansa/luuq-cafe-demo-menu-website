@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUUQ Club • Dijital Sadakat Sistemi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#FAF8F5',
+                        surface: '#FFFFFF',
+                        hairline: '#ECE6DF',
+                        ink: '#1E1A17',
+                        taupe: '#786E65',
+                        luuq: '#7A241A',
+                        luuqHover: '#5F1A12',
+                        luuqSoft: '#F6EAE8',
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            background-color: #FAF8F5;
+            color: #1E1A17;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0.4; }
+            60% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .stamp-pop {
+            animation: popIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        .pin-btn:active {
+            transform: scale(0.94);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-canvas text-ink min-h-screen flex flex-col">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-[460px] mx-auto px-4 pt-5 pb-10 flex-1 flex flex-col">
+
+        <!-- 1. Brand Header -->
+        <header class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2.5">
+                <!-- Inline SVG Triple-Moon Logo )O( -->
+                <svg viewBox="0 0 44 24" class="w-8 h-5 text-luuq shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <path d="M 9 5 A 7 7 0 0 1 9 19" />
+                    <path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
+                    <circle cx="22" cy="12" r="6" />
+                    <path d="M 35 5 A 7 7 0 0 0 35 19" />
+                    <path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
+                </svg>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-extrabold text-[18px] tracking-[0.12em] text-ink">LUUQ <span class="text-luuq">Club</span></span>
+                    <span class="text-[9px] font-semibold tracking-[0.2em] uppercase text-taupe mt-0.5">Roastery · Mersin</span>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 bg-surface border border-hairline rounded-full px-2.5 py-1 text-[10px] font-semibold text-taupe">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Canlı Demo
+            </span>
+        </header>
+
+        <!-- 2. Role Switcher Pill (Customer <-> Staff POS) -->
+        <div class="bg-surface border border-hairline p-1 rounded-full grid grid-cols-2 gap-1 mb-6 shadow-[0_1px_2px_rgba(30,26,23,0.03)]">
+            <button id="tabCustomer" onclick="switchRole('customer')"
+                class="py-2.5 px-3 rounded-full text-xs font-display font-bold transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                Müşteri Ekranı
+            </button>
+            <button id="tabStaff" onclick="switchRole('staff')"
+                class="py-2.5 px-3 rounded-full text-xs font-display font-bold transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                Kasa / Barista
+            </button>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: MÜŞTERİ EKRANI (CUSTOMER VIEW)                     -->
+        <!-- ========================================================= -->
+        <main id="customerView" class="flex-1 flex flex-col animate-fade-up">
+
+            <!-- A) Not Logged In: Sleek Login / Register Card -->
+            <section id="customerAuthCard" class="bg-surface border border-hairline rounded-3xl p-6 shadow-sm">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-luuqSoft text-luuq flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="coffee" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-luuq">Dijital Sadakat Kartı</p>
+                    <h1 class="font-display text-xl font-extrabold text-ink mt-1">5 Kahve Al, 6.'sı Hediye!</h1>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Adını ve telefon numaranı girerek saniyeler içinde <strong class="text-ink">LUUQ Club</strong> kartını aç veya mevcut damgalarını görüntüle.
+                    </p>
+                </div>
+
+                <form onsubmit="handleCustomerAuth(event)" class="space-y-3.5">
+                    <div>
+                        <label for="custName" class="block text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">Ad Soyad</label>
+                        <input id="custName" type="text" required placeholder="Örn: Zeynep Kaya"
+                               class="w-full bg-canvas border border-hairline focus:border-ink rounded-2xl px-4 py-3 text-sm text-ink placeholder:text-taupe/60 outline-none transition">
+                    </div>
+                    <div>
+                        <label for="custPhone" class="block text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">Telefon Numarası</label>
+                        <input id="custPhone" type="tel" required placeholder="05XX XXX XX XX"
+                               class="w-full bg-canvas border border-hairline focus:border-ink rounded-2xl px-4 py-3 text-sm text-ink placeholder:text-taupe/60 outline-none transition">
+                    </div>
+                    <button type="submit"
+                        class="w-full mt-2 py-3.5 rounded-2xl bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm transition active:scale-[0.98] shadow-lg shadow-luuq/20 flex items-center justify-center gap-2">
+                        <span>Kartımı Aç / Giriş Yap</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Quick Demo Shortcut -->
+                <div class="mt-5 pt-4 border-t border-hairline">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-taupe text-center mb-2">Hızlı Demo Hesabı</p>
+                    <button type="button" onclick="quickDemoCustomerLogin()"
+                        class="w-full py-2.5 px-3 rounded-xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-semibold text-ink transition flex items-center justify-between">
+                        <span>Ahmet Yılmaz · 0532 ••• 45</span>
+                        <span class="text-[10px] font-bold text-luuq">4/6 Damga →</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- B) Logged In: Luxury 6-Stamp Loyalty Card -->
+            <section id="customerCardSection" class="hidden space-y-4">
+                <!-- Member Top Bar -->
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-taupe">Hoş Geldin</p>
+                        <h2 id="custDisplayName" class="font-display text-base font-bold text-ink leading-tight">—</h2>
+                    </div>
+                    <button onclick="logoutCustomer()"
+                        class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-taupe hover:text-luuq bg-surface border border-hairline px-3 py-1.5 rounded-full transition active:scale-95">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        Çıkış Yap
+                    </button>
+                </div>
+
+                <!-- The Luxury Digital Card -->
+                <div class="bg-surface border border-hairline rounded-3xl p-5 shadow-sm relative overflow-hidden">
+                    <!-- Subtle decorative accent strip -->
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-luuq"></div>
+
+                    <div class="flex items-start justify-between pt-1">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-sm tracking-[0.14em] text-ink">LUUQ CLUB</span>
+                                <span class="text-[9px] font-bold uppercase tracking-wider bg-luuqSoft text-luuq px-2 py-0.5 rounded-full">Üye</span>
+                            </div>
+                            <p id="custMaskedPhone" class="text-xs font-mono text-taupe mt-1">05XX ••• XX</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="custStampCounter" class="font-display text-2xl font-extrabold text-luuq leading-none">0/6</span>
+                            <span class="block text-[9px] font-bold uppercase tracking-wider text-taupe mt-0.5">Damga</span>
+                        </div>
+                    </div>
+
+                    <p class="font-display font-bold text-sm text-ink mt-4">5 Kahve Al, 6.'sı Hediye!</p>
+
+                    <!-- 6 Circular Stamp Slots -->
+                    <div id="custStampGrid" class="grid grid-cols-3 gap-3 mt-4 justify-items-center">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-5">
+                        <div class="w-full h-1.5 bg-canvas border border-hairline rounded-full overflow-hidden">
+                            <div id="custProgressBar" class="h-full bg-luuq rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                        <p id="custStatusMsg" class="text-xs text-taupe mt-2 text-center font-medium"></p>
+                    </div>
+                </div>
+
+                <!-- Celebratory Reward Banner (Shown at 6/6) -->
+                <div id="custRewardCard" class="hidden bg-emerald-50 border border-emerald-200 rounded-3xl p-5 text-center animate-fade-up">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto mb-2.5 shadow-sm">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-base text-emerald-950">Tebrikler! 1 Ücretsiz Kahve Kazandınız</h3>
+                    <p class="text-xs text-emerald-800 mt-1">Kasada baristamıza aşağıdaki tek kullanımlık hediye kodunu gösterin:</p>
+                    <div class="mt-3 inline-flex items-center gap-2 bg-white border border-emerald-300 rounded-2xl px-4 py-2 shadow-xs">
+                        <span class="font-mono font-extrabold text-sm tracking-[0.18em] text-emerald-800">LUUQ-FREE-6</span>
+                    </div>
+                </div>
+
+                <!-- Stylized QR / Member Verification Box -->
+                <div class="bg-surface border border-hairline rounded-3xl p-5 flex items-center gap-4 shadow-sm">
+                    <div id="custQrBox" class="w-[88px] h-[88px] rounded-2xl bg-canvas border border-hairline p-2 shrink-0 flex items-center justify-center">
+                        <!-- Stylized Inline SVG QR rendered via JS -->
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-luuq">Kasa Doğrulama</p>
+                        <p id="custMemberCode" class="font-mono font-bold text-base text-ink tracking-wider mt-0.5">LQ-0000</p>
+                        <p class="text-[11px] text-taupe leading-snug mt-1">
+                            Ödeme sırasında bu kodu veya telefon numaranızı baristamıza gösterin; damganız anında eklensin.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: KASA / BARİSTA (STAFF / POS VIEW)                  -->
+        <!-- ========================================================= -->
+        <main id="staffView" class="hidden flex-1 flex flex-col animate-fade-up">
+
+            <!-- A) 4-Digit PIN Lock Screen -->
+            <section id="staffPinCard" class="bg-surface border border-hairline rounded-3xl p-6 shadow-sm text-center">
+                <div class="w-12 h-12 rounded-2xl bg-ink text-white flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-luuq">Personel Girişi</p>
+                <h2 class="font-display text-lg font-extrabold text-ink mt-1">Kasa / Barista PIN</h2>
+                <p class="text-xs text-taupe mt-1">Demo PIN: <strong class="font-mono text-ink bg-canvas border border-hairline px-2 py-0.5 rounded-md">1234</strong></p>
+
+                <!-- 4 PIN Dots -->
+                <div id="pinDots" class="flex items-center justify-center gap-3 my-6">
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-hairline bg-canvas transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-hairline bg-canvas transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-hairline bg-canvas transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-hairline bg-canvas transition-all"></span>
+                </div>
+                <p id="pinError" class="hidden text-xs font-semibold text-red-600 -mt-3 mb-3">Hatalı PIN! Lütfen tekrar deneyin.</p>
+
+                <!-- Numeric Keypad -->
+                <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+                    <button onclick="pressPin('1')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">1</button>
+                    <button onclick="pressPin('2')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">2</button>
+                    <button onclick="pressPin('3')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">3</button>
+                    <button onclick="pressPin('4')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">4</button>
+                    <button onclick="pressPin('5')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">5</button>
+                    <button onclick="pressPin('6')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">6</button>
+                    <button onclick="pressPin('7')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">7</button>
+                    <button onclick="pressPin('8')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">8</button>
+                    <button onclick="pressPin('9')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">9</button>
+                    <button onclick="clearPin()" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-bold text-taupe transition">Sil</button>
+                    <button onclick="pressPin('0')" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline font-display font-bold text-lg text-ink transition">0</button>
+                    <button onclick="backspacePin()" class="pin-btn h-14 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline flex items-center justify-center text-ink transition">
+                        <i data-lucide="delete" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- B) Unlocked POS Dashboard -->
+            <section id="staffDashboard" class="hidden space-y-4">
+                <!-- Header Row -->
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-luuq">Kasa Paneli</p>
+                        <h2 class="font-display text-base font-bold text-ink leading-tight">Hoş Geldin, Barista</h2>
+                    </div>
+                    <button onclick="lockStaff()"
+                        class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-taupe hover:text-ink bg-surface border border-hairline px-3 py-1.5 rounded-full transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        Kilitle
+                    </button>
+                </div>
+
+                <!-- 3 Mini KPI Cards -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="bg-surface border border-hairline rounded-2xl p-3 text-center">
+                        <span id="kpiTotalMembers" class="font-display text-xl font-extrabold text-ink block leading-none">0</span>
+                        <span class="text-[10px] font-semibold text-taupe mt-1.5 block leading-tight">Toplam<br>Üye</span>
+                    </div>
+                    <div class="bg-surface border border-hairline rounded-2xl p-3 text-center">
+                        <span id="kpiStampsToday" class="font-display text-xl font-extrabold text-luuq block leading-none">0</span>
+                        <span class="text-[10px] font-semibold text-taupe mt-1.5 block leading-tight">Bugün<br>Damga</span>
+                    </div>
+                    <div class="bg-surface border border-hairline rounded-2xl p-3 text-center">
+                        <span id="kpiRewards" class="font-display text-xl font-extrabold text-emerald-700 block leading-none">0 / 0</span>
+                        <span class="text-[10px] font-semibold text-taupe mt-1.5 block leading-tight">Bekleyen /<br>Kullanılan</span>
+                    </div>
+                </div>
+
+                <!-- Quick Customer Lookup -->
+                <div class="bg-surface border border-hairline rounded-3xl p-4 shadow-sm">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-taupe mb-2">Müşteri Bul (Telefon veya Kod)</p>
+                    <form onsubmit="handleStaffSearch(event)" class="flex gap-2">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="staffSearchInput" type="tel" placeholder="05XX XXX XX XX"
+                                   class="w-full bg-canvas border border-hairline focus:border-ink rounded-2xl py-2.5 pl-10 pr-3 text-sm text-ink outline-none transition">
+                        </div>
+                        <button type="submit" class="px-4 py-2.5 rounded-2xl bg-ink hover:bg-luuq text-white text-xs font-bold transition shrink-0">
+                            Bul
+                        </button>
+                    </form>
+
+                    <!-- One-Tap Demo Customer Pills -->
+                    <div class="mt-3">
+                        <p class="text-[10px] font-semibold text-taupe mb-1.5">Hızlı Seçim (Kayıtlı Üyeler):</p>
+                        <div id="staffMemberPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Customer Action Card -->
+                <div id="staffActionCard" class="bg-surface border border-hairline rounded-3xl p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-hairline">
+                        <div>
+                            <h3 id="posMemberName" class="font-display text-lg font-extrabold text-ink leading-tight">Üye Seçin</h3>
+                            <p id="posMemberMeta" class="text-xs font-mono text-taupe mt-0.5">—</p>
+                        </div>
+                        <span id="posStampBadge" class="font-display text-lg font-extrabold text-luuq bg-luuqSoft px-3 py-1 rounded-xl shrink-0">
+                            0 / 6
+                        </span>
+                    </div>
+
+                    <!-- Mini Stamp Dots Preview -->
+                    <div id="posMiniStamps" class="grid grid-cols-6 gap-2 my-4"></div>
+
+                    <!-- Big Touch-Friendly Buttons -->
+                    <div class="space-y-2.5">
+                        <button id="btnAddStamp" onclick="staffAddStamp()"
+                            class="w-full py-3.5 rounded-2xl bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm transition active:scale-[0.98] shadow-lg shadow-luuq/20 flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>+1 Damga Ekle</span>
+                        </button>
+                        <button id="btnRedeemGift" onclick="staffRedeemReward()"
+                            class="hidden w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm transition active:scale-[0.98] shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2">
+                            <i data-lucide="gift" class="w-4 h-4"></i>
+                            <span>Hediyeyi Teslim Et & Kartı Sıfırla</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions Log -->
+                <div class="bg-surface border border-hairline rounded-3xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-display font-bold text-sm text-ink">Son İşlemler</h4>
+                        <span class="text-[10px] font-semibold text-taupe">Canlı Kayıt</span>
+                    </div>
+                    <div id="staffTxLog" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Minimal Footer Note -->
+        <footer class="mt-8 pt-4 border-t border-hairline text-center">
+            <p class="text-[10px] font-semibold text-taupe leading-relaxed">
+                Bu demo, gerçek zamanlı <span class="text-ink">Firebase Firestore</span> entegrasyonuna hazır mimariyle hazırlanmıştır.
+            </p>
+            <p class="text-[9px] text-taupe/70 mt-1">LUUQ Coffee Roastery · Mersin</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 animate-fade-up">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toastText">İşlem başarılı</span>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. CENTRALIZED CONFIG & STORAGE LAYER
+         * Ready to swap directly with Firebase Firestore (customers & transactions)
+         * =========================================================================
+         */
+        const CONFIG = {
+            brandName: 'LUUQ Club',
+            maxStamps: 6,
+            rewardCode: 'LUUQ-FREE-6',
+            staffPin: '1234',
+            storageKeys: {
+                db: 'luuq_club_db_v2',
+                sessionPhone: 'luuq_club_active_phone_v2'
+            },
+            // Placeholder for future Firebase Firestore config:
+            firebase: {
+                enabled: false,
+                projectId: 'YOUR_FIREBASE_PROJECT_ID'
+            }
+        };
+
+        // Initial seed data so the sales demo looks alive immediately
+        function getDefaultDatabase() {
+            const now = new Date();
+            const fmt = (minsAgo) => {
+                const d = new Date(now.getTime() - minsAgo * 60000);
+                return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            };
+            return {
+                members: {
+                    '05321234545': {
+                        phone: '05321234545',
+                        name: 'Ahmet Yılmaz',
+                        code: 'LQ-4545',
+                        stamps: 4,
+                        totalCoffees: 10,
+                        rewardsRedeemed: 1
+                    },
+                    '05339876512': {
+                        phone: '05339876512',
+                        name: 'Zeynep Kaya',
+                        code: 'LQ-6512',
+                        stamps: 6,
+                        totalCoffees: 6,
+                        rewardsRedeemed: 0
+                    },
+                    '05445551122': {
+                        phone: '05445551122',
+                        name: 'Mert Demir',
+                        code: 'LQ-1122',
+                        stamps: 2,
+                        totalCoffees: 2,
+                        rewardsRedeemed: 0
+                    }
+                },
+                transactions: [
+                    { id: 3, time: fmt(8), name: 'Zeynep Kaya', phone: '05339876512', type: 'stamp', label: '+1 Damga (6/6)' },
+                    { id: 2, time: fmt(27), name: 'Ahmet Yılmaz', phone: '05321234545', type: 'stamp', label: '+1 Damga (4/6)' },
+                    { id: 1, time: fmt(65), name: 'Ahmet Yılmaz', phone: '05321234545', type: 'redeem', label: 'Hediye Kullanıldı' }
+                ],
+                stats: {
+                    stampsToday: 5,
+                    totalRewardsRedeemed: 1
+                }
+            };
+        }
+
+        const Store = {
+            load() {
+                try {
+                    const raw = localStorage.getItem(CONFIG.storageKeys.db);
+                    if (!raw) {
+                        const seed = getDefaultDatabase();
+                        localStorage.setItem(CONFIG.storageKeys.db, JSON.stringify(seed));
+                        return seed;
+                    }
+                    return JSON.parse(raw);
+                } catch (e) {
+                    return getDefaultDatabase();
+                }
+            },
+            save(db) {
+                try {
+                    localStorage.setItem(CONFIG.storageKeys.db, JSON.stringify(db));
+                } catch (e) {
+                    // Fallback if storage is restricted
+                }
+            },
+            getSessionPhone() {
+                try {
+                    return localStorage.getItem(CONFIG.storageKeys.sessionPhone) || '';
+                } catch (e) {
+                    return '';
+                }
+            },
+            setSessionPhone(phone) {
+                try {
+                    if (phone) localStorage.setItem(CONFIG.storageKeys.sessionPhone, phone);
+                    else localStorage.removeItem(CONFIG.storageKeys.sessionPhone);
+                } catch (e) {}
+            }
+        };
+
+        // App State
+        let db = Store.load();
+        let activeRole = 'customer';
+        let staffUnlocked = false;
+        let pinBuffer = '';
+        let selectedStaffPhone = '05321234545';
+
+        // Helpers
+        function normalizePhone(input) {
+            return String(input || '').replace(/\D/g, '');
+        }
+
+        function maskPhone(phone) {
+            const d = normalizePhone(phone);
+            if (d.length < 6) return phone;
+            return `${d.slice(0, 4)} ••• ${d.slice(-2)}`;
+        }
+
+        function generateMemberCode(phone) {
+            const d = normalizePhone(phone);
+            const tail = d.slice(-4).padStart(4, '0');
+            return `LQ-${tail}`;
+        }
+
+        function nowTime() {
+            return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Stylized deterministic SVG QR graphic
+        function buildStylizedQR(seedText) {
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) {
+                hash = (hash * 31 + seedText.charCodeAt(i)) % 100000;
+            }
+            const size = 9;
+            let rects = '';
+            const drawFinder = (x, y) => `
+                <rect x="${x}" y="${y}" width="3" height="3" rx="0.4" fill="#1E1A17"/>
+                <rect x="${x + 0.5}" y="${y + 0.5}" width="2" height="2" rx="0.2" fill="#FAF8F5"/>
+                <rect x="${x + 0.9}" y="${y + 0.9}" width="1.2" height="1.2" rx="0.15" fill="#7A241A"/>
+            `;
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const inFinder = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+                    if (inFinder) continue;
+                    const bit = (hash + r * 17 + c * 29) % 3 === 0 || (r === 4 && c === 4);
+                    if (bit) {
+                        rects += `<rect x="${c}" y="${r}" width="0.86" height="0.86" rx="0.2" fill="#1E1A17"/>`;
+                    }
+                }
+            }
+            return `
+                <svg viewBox="0 0 ${size} ${size}" class="w-full h-full">
+                    ${drawFinder(0, 0)}
+                    ${drawFinder(size - 3, 0)}
+                    ${drawFinder(0, size - 3)}
+                    ${rects}
+                </svg>
+            `;
+        }
+
+        // Toast
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            el.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        /**
+         * =========================================================================
+         * 2. ROLE SWITCHER
+         * =========================================================================
+         */
+        function switchRole(role) {
+            activeRole = role;
+            const isCust = role === 'customer';
+            document.getElementById('customerView').classList.toggle('hidden', !isCust);
+            document.getElementById('staffView').classList.toggle('hidden', isCust);
+
+            document.getElementById('tabCustomer').className =
+                `py-2.5 px-3 rounded-full text-xs font-display font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    isCust ? 'bg-ink text-white shadow-sm' : 'text-taupe hover:text-ink'
+                }`;
+            document.getElementById('tabStaff').className =
+                `py-2.5 px-3 rounded-full text-xs font-display font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    !isCust ? 'bg-ink text-white shadow-sm' : 'text-taupe hover:text-ink'
+                }`;
+
+            // Always refresh from storage to stay in sync
+            db = Store.load();
+            if (isCust) renderCustomerView();
+            else renderStaffView();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /**
+         * =========================================================================
+         * 3. CUSTOMER VIEW LOGIC
+         * =========================================================================
+         */
+        function handleCustomerAuth(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const rawPhone = document.getElementById('custPhone').value.trim();
+            const phone = normalizePhone(rawPhone);
+
+            if (!name || phone.length < 10) {
+                showToast('Lütfen geçerli ad ve telefon girin');
+                return;
+            }
+
+            if (!db.members[phone]) {
+                db.members[phone] = {
+                    phone,
+                    name,
+                    code: generateMemberCode(phone),
+                    stamps: 0,
+                    totalCoffees: 0,
+                    rewardsRedeemed: 0
+                };
+                Store.save(db);
+                showToast(`Hoş geldin, ${name.split(' ')[0]}! Kartın oluşturuldu.`);
+            } else {
+                db.members[phone].name = name;
+                Store.save(db);
+                showToast(`Tekrar hoş geldin, ${name.split(' ')[0]}!`);
+            }
+
+            Store.setSessionPhone(phone);
+            selectedStaffPhone = phone;
+            renderCustomerView();
+        }
+
+        function quickDemoCustomerLogin() {
+            const phone = '05321234545';
+            Store.setSessionPhone(phone);
+            selectedStaffPhone = phone;
+            renderCustomerView();
+            showToast('Demo müşteri kartı açıldı');
+        }
+
+        function logoutCustomer() {
+            Store.setSessionPhone('');
+            renderCustomerView();
+            showToast('Hesaptan çıkış yapıldı');
+        }
+
+        function renderCustomerView() {
+            const phone = Store.getSessionPhone();
+            const member = phone ? db.members[phone] : null;
+            const authCard = document.getElementById('customerAuthCard');
+            const cardSection = document.getElementById('customerCardSection');
+
+            if (!member) {
+                authCard.classList.remove('hidden');
+                cardSection.classList.add('hidden');
+                return;
+            }
+
+            authCard.classList.add('hidden');
+            cardSection.classList.remove('hidden');
+
+            document.getElementById('custDisplayName').textContent = member.name;
+            document.getElementById('custMaskedPhone').textContent = maskPhone(member.phone);
+            document.getElementById('custStampCounter').textContent = `${member.stamps}/${CONFIG.maxStamps}`;
+            document.getElementById('custMemberCode').textContent = member.code;
+            document.getElementById('custQrBox').innerHTML = buildStylizedQR(member.code);
+
+            // Render 6 Circular Stamp Slots
+            const grid = document.getElementById('custStampGrid');
+            let html = '';
+            for (let i = 1; i <= CONFIG.maxStamps; i++) {
+                const filled = i <= member.stamps;
+                const isGift = i === CONFIG.maxStamps;
+                if (filled) {
+                    html += `
+                        <div class="w-16 h-16 rounded-full bg-luuq text-white flex flex-col items-center justify-center shadow-md shadow-luuq/25 stamp-pop">
+                            <i data-lucide="${isGift ? 'gift' : 'coffee'}" class="w-6 h-6"></i>
+                            <span class="text-[8px] font-bold uppercase tracking-wider mt-0.5">${isGift ? 'HEDİYE' : `${i}`}</span>
+                        </div>
+                    `;
+                } else if (isGift) {
+                    html += `
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-luuq/50 bg-luuqSoft/60 text-luuq flex flex-col items-center justify-center">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                            <span class="text-[8px] font-bold uppercase tracking-wider mt-0.5">6. HEDİYE</span>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-hairline bg-canvas text-taupe/60 flex items-center justify-center font-display font-bold text-base">
+                            ${i}
+                        </div>
+                    `;
+                }
+            }
+            grid.innerHTML = html;
+
+            const pct = Math.round((member.stamps / CONFIG.maxStamps) * 100);
+            document.getElementById('custProgressBar').style.width = `${pct}%`;
+
+            const remaining = Math.max(0, CONFIG.maxStamps - member.stamps);
+            document.getElementById('custStatusMsg').textContent =
+                remaining === 0
+                    ? 'Kartınız doldu! Ücretsiz kahvenizi kasadan alabilirsiniz.'
+                    : `Ücretsiz 6. kahveniz için sadece ${remaining} damga kaldı.`;
+
+            document.getElementById('custRewardCard').classList.toggle('hidden', member.stamps < CONFIG.maxStamps);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /**
+         * =========================================================================
+         * 4. STAFF / BARISTA VIEW LOGIC
+         * =========================================================================
+         */
+        function pressPin(digit) {
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += digit;
+            document.getElementById('pinError').classList.add('hidden');
+            updatePinDots();
+            if (pinBuffer.length === 4) {
+                setTimeout(() => {
+                    if (pinBuffer === CONFIG.staffPin) {
+                        staffUnlocked = true;
+                        pinBuffer = '';
+                        renderStaffView();
+                        showToast('Kasa ekranı açıldı');
+                    } else {
+                        document.getElementById('pinError').classList.remove('hidden');
+                        pinBuffer = '';
+                        updatePinDots();
+                    }
+                }, 140);
+            }
+        }
+
+        function backspacePin() {
+            pinBuffer = pinBuffer.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            pinBuffer = '';
+            document.getElementById('pinError').classList.add('hidden');
+            updatePinDots();
+        }
+
+        function lockStaff() {
+            staffUnlocked = false;
+            pinBuffer = '';
+            renderStaffView();
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pinDots span');
+            dots.forEach((dot, idx) => {
+                if (idx < pinBuffer.length) {
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 border-luuq bg-luuq transition-all scale-110';
+                } else {
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 border-hairline bg-canvas transition-all';
+                }
+            });
+        }
+
+        function renderStaffView() {
+            document.getElementById('staffPinCard').classList.toggle('hidden', staffUnlocked);
+            document.getElementById('staffDashboard').classList.toggle('hidden', !staffUnlocked);
+            if (!staffUnlocked) {
+                updatePinDots();
+                return;
+            }
+
+            const membersArr = Object.values(db.members);
+            const pendingGifts = membersArr.filter(m => m.stamps >= CONFIG.maxStamps).length;
+
+            // KPIs
+            document.getElementById('kpiTotalMembers').textContent = membersArr.length;
+            document.getElementById('kpiStampsToday').textContent = db.stats.stampsToday;
+            document.getElementById('kpiRewards').textContent = `${pendingGifts} / ${db.stats.totalRewardsRedeemed}`;
+
+            // Quick Member Pills
+            const pillsEl = document.getElementById('staffMemberPills');
+            pillsEl.innerHTML = membersArr.map(m => {
+                const active = m.phone === selectedStaffPhone;
+                return `
+                    <button onclick="selectStaffMember('${m.phone}')"
+                        class="whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold border transition shrink-0 ${
+                            active
+                                ? 'bg-ink text-white border-ink'
+                                : 'bg-canvas text-ink border-hairline hover:border-taupe/50'
+                        }">
+                        ${m.name.split(' ')[0]} · ${m.stamps}/${CONFIG.maxStamps}
+                    </button>
+                `;
+            }).join('');
+
+            // Ensure valid selected member
+            if (!db.members[selectedStaffPhone] && membersArr.length > 0) {
+                selectedStaffPhone = membersArr[0].phone;
+            }
+
+            const member = db.members[selectedStaffPhone];
+            if (member) {
+                document.getElementById('posMemberName').textContent = member.name;
+                document.getElementById('posMemberMeta').textContent = `${maskPhone(member.phone)} · ${member.code}`;
+                document.getElementById('posStampBadge').textContent = `${member.stamps} / ${CONFIG.maxStamps}`;
+
+                // Mini stamp indicators
+                let miniHtml = '';
+                for (let i = 1; i <= CONFIG.maxStamps; i++) {
+                    const filled = i <= member.stamps;
+                    miniHtml += `
+                        <div class="h-2.5 rounded-full ${filled ? 'bg-luuq' : 'bg-canvas border border-hairline'} transition-all"></div>
+                    `;
+                }
+                document.getElementById('posMiniStamps').innerHTML = miniHtml;
+
+                const isFull = member.stamps >= CONFIG.maxStamps;
+                document.getElementById('btnAddStamp').classList.toggle('hidden', isFull);
+                document.getElementById('btnRedeemGift').classList.toggle('hidden', !isFull);
+            }
+
+            // Recent Transactions Log
+            const logEl = document.getElementById('staffTxLog');
+            if (db.transactions.length === 0) {
+                logEl.innerHTML = `<p class="text-xs text-taupe text-center py-4">Henüz işlem kaydı yok.</p>`;
+            } else {
+                logEl.innerHTML = db.transactions.slice(0, 12).map(tx => {
+                    const isRedeem = tx.type === 'redeem';
+                    return `
+                        <div class="flex items-center justify-between gap-2 bg-canvas border border-hairline rounded-2xl px-3 py-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                                    isRedeem ? 'bg-emerald-100 text-emerald-700' : 'bg-luuqSoft text-luuq'
+                                }">
+                                    <i data-lucide="${isRedeem ? 'gift' : 'coffee'}" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-ink truncate">${tx.name}</p>
+                                    <p class="text-[10px] text-taupe font-medium">${tx.time}</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
+                                isRedeem ? 'bg-emerald-100 text-emerald-800' : 'bg-white border border-hairline text-ink'
+                            }">
+                                ${tx.label}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function selectStaffMember(phone) {
+            selectedStaffPhone = phone;
+            renderStaffView();
+        }
+
+        function handleStaffSearch(e) {
+            e.preventDefault();
+            const q = normalizePhone(document.getElementById('staffSearchInput').value);
+            if (!q) return;
+            const found = Object.values(db.members).find(m =>
+                m.phone.includes(q) || m.code.toLowerCase().includes(q.toLowerCase())
+            );
+            if (found) {
+                selectedStaffPhone = found.phone;
+                renderStaffView();
+                showToast(`${found.name} seçildi`);
+            } else {
+                showToast('Bu numaraya ait üye bulunamadı');
+            }
+        }
+
+        function staffAddStamp() {
+            const member = db.members[selectedStaffPhone];
+            if (!member || member.stamps >= CONFIG.maxStamps) return;
+
+            member.stamps += 1;
+            member.totalCoffees += 1;
+            db.stats.stampsToday += 1;
+            db.transactions.unshift({
+                id: Date.now(),
+                time: nowTime(),
+                name: member.name,
+                phone: member.phone,
+                type: 'stamp',
+                label: `+1 Damga (${member.stamps}/${CONFIG.maxStamps})`
+            });
+
+            Store.save(db);
+            renderStaffView();
+            showToast(`${member.name}: ${member.stamps}/${CONFIG.maxStamps} damga!`);
+        }
+
+        function staffRedeemReward() {
+            const member = db.members[selectedStaffPhone];
+            if (!member || member.stamps < CONFIG.maxStamps) return;
+
+            member.stamps = 0;
+            member.rewardsRedeemed += 1;
+            db.stats.totalRewardsRedeemed += 1;
+            db.transactions.unshift({
+                id: Date.now(),
+                time: nowTime(),
+                name: member.name,
+                phone: member.phone,
+                type: 'redeem',
+                label: 'Hediye Kullanıldı'
+            });
+
+            Store.save(db);
+            renderStaffView();
+            showToast(`Hediye teslim edildi, ${member.name}'in kartı sıfırlandı`);
+        }
+
+        // Real-time cross-tab sync if opened on two browser tabs/devices locally
+        window.addEventListener('storage', (e) => {
+            if (e.key === CONFIG.storageKeys.db) {
+                db = Store.load();
+                if (activeRole === 'customer') renderCustomerView();
+                else renderStaffView();
+            }
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            switchRole('customer');
+        });
+    </script>
+</body>
+</html>
