@@ -37,7 +37,6 @@
     </script>
 
     <style>
-        /* Smooth scrolling & hidden scrollbars */
         html {
             scroll-behavior: smooth;
             background-color: #FAF8F5;
@@ -51,16 +50,12 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        /* Glassmorphism Floating Bottom Dock */
         .glass-dock {
             background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 12px 40px -10px rgba(30, 26, 23, 0.16), 0 0 0 1px rgba(236, 230, 223, 0.9);
         }
-
-        /* Subtle card hover/active lift */
         .menu-card {
             transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
         }
@@ -74,8 +69,6 @@
                 border-color: #DFD6CC;
             }
         }
-
-        /* Animations */
         @keyframes sheetUp {
             from { transform: translateY(100%); opacity: 0.5; }
             to { transform: translateY(0); opacity: 1; }
@@ -94,20 +87,16 @@
 </head>
 <body class="font-sans antialiased bg-canvas text-ink min-h-screen">
 
-    <!-- Main Fluid Container (Mobile-first, scales cleanly to 3-4 cols on desktop) -->
+    <!-- Main Fluid Container -->
     <div class="w-full max-w-6xl mx-auto min-h-screen flex flex-col relative pb-28">
 
         <!-- 1. Ultra-Clean Minimal Sticky Top Header -->
         <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-hairline px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Left: Crisp Inline SVG Triple-Moon + Wordmark -->
             <a href="#top" onclick="event.preventDefault(); scrollToTop();" class="flex items-center gap-2.5 group">
                 <svg viewBox="0 0 44 24" class="w-8 h-5 text-luuq shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <!-- Left crescent -->
                     <path d="M 9 5 A 7 7 0 0 1 9 19" />
                     <path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
-                    <!-- Center moon -->
                     <circle cx="22" cy="12" r="6" />
-                    <!-- Right crescent -->
                     <path d="M 35 5 A 7 7 0 0 0 35 19" />
                     <path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
                 </svg>
@@ -117,7 +106,6 @@
                 </div>
             </a>
 
-            <!-- Right: Minimal Live "Açık" Status Dot Indicator -->
             <div class="inline-flex items-center gap-2 bg-surface border border-hairline rounded-full px-3 py-1.5 shadow-[0_1px_2px_rgba(30,26,23,0.03)]">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60"></span>
@@ -137,28 +125,48 @@
                 <span class="text-[11px] font-medium text-taupe">Kaydır →</span>
             </div>
 
-            <div id="storyStrip" class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <div id="storyStrip" class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"></div>
+        </section>
+
+        <!-- 2.5 Compact LUUQ Club Loyalty Mini-Banner -->
+        <section class="px-4 sm:px-6 pt-2 pb-1">
+            <button onclick="openLoyaltyModal()" class="w-full text-left bg-ink hover:bg-[#2a231e] text-white rounded-2xl p-3.5 sm:px-4 flex items-center justify-between gap-3 transition active:scale-[0.985] shadow-sm relative overflow-hidden">
+                <svg viewBox="0 0 44 24" class="w-24 h-12 text-white/[0.06] absolute -right-2 -bottom-2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M 9 5 A 7 7 0 0 1 9 19" /><path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
+                    <circle cx="22" cy="12" r="6" />
+                    <path d="M 35 5 A 7 7 0 0 0 35 19" /><path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
+                </svg>
+                <div class="flex items-center gap-3 min-w-0 relative z-10">
+                    <div class="w-10 h-10 rounded-xl bg-luuq flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-200/90">LUUQ Club</span>
+                            <span id="bannerStampPill" class="text-[9px] font-bold bg-white/15 px-1.5 py-0.5 rounded-full text-white">4 / 6 Damga</span>
+                        </div>
+                        <p class="font-display font-bold text-[13px] sm:text-sm leading-tight truncate mt-0.5">5 Kahve Al, 6.'sı Hediye!</p>
+                    </div>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold bg-white text-ink px-3 py-1.5 rounded-full relative z-10">
+                    Kartım
+                </span>
+            </button>
         </section>
 
         <!-- 3. Borderless Horizontal Category Navigation Pills -->
         <nav class="sticky top-16 z-20 bg-canvas/95 backdrop-blur-md py-3 px-4 sm:px-6 border-b border-hairline/70">
-            <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
         </nav>
 
-        <!-- 4. MAIN MENU: Sleek 2-Column Vertical Card Grid (3 on md, 4 on lg) -->
+        <!-- 4. MAIN MENU: Sleek 2-Column Vertical Card Grid -->
         <main class="flex-1 px-4 sm:px-6 pt-5">
             <div class="flex items-center justify-between mb-3.5">
                 <h3 id="gridTitle" class="font-display text-base font-bold text-ink tracking-tight">Tüm Menü</h3>
                 <span id="gridCount" class="text-[11px] font-semibold text-taupe bg-surface border border-hairline px-2.5 py-0.5 rounded-full">0 ürün</span>
             </div>
 
-            <div id="menuGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <div id="menuGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
             <!-- Minimal Footer -->
             <footer class="mt-14 pt-6 border-t border-hairline text-center pb-4">
@@ -174,31 +182,27 @@
         </main>
     </div>
 
-    <!-- 5. Floating Bottom Glass Navigation Dock (iOS-style frosted pill) -->
+    <!-- 5. Floating Bottom Glass Navigation Dock -->
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[380px]">
         <nav class="glass-dock rounded-full px-2 py-1.5 grid grid-cols-4 items-center">
-            <!-- Menü -->
             <button onclick="scrollToTop()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
                 <i data-lucide="layout-grid" class="w-[18px] h-[18px]"></i>
                 <span class="text-[10px] font-semibold mt-0.5">Menü</span>
             </button>
-            <!-- Ara -->
             <button onclick="openSearchOverlay()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
                 <i data-lucide="search" class="w-[18px] h-[18px]"></i>
                 <span class="text-[10px] font-semibold mt-0.5">Ara</span>
             </button>
-            <!-- Wi-Fi -->
             <button onclick="openWifiModal()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
                 <i data-lucide="wifi" class="w-[18px] h-[18px]"></i>
                 <span class="text-[10px] font-semibold mt-0.5">Wi-Fi</span>
             </button>
-            <!-- Listem (with live badge) -->
-            <button onclick="openCartDrawer()" class="relative flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
+            <button onclick="openLoyaltyModal()" class="relative flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
                 <div class="relative">
-                    <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
-                    <span id="dockCartBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-luuq text-white text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">0</span>
+                    <i data-lucide="award" class="w-[18px] h-[18px]"></i>
+                    <span id="dockStampDot" class="absolute -top-1 -right-2 w-2.5 h-2.5 rounded-full bg-luuq border-2 border-white"></span>
                 </div>
-                <span class="text-[10px] font-semibold mt-0.5">Listem</span>
+                <span class="text-[10px] font-semibold mt-0.5">Sadakat</span>
             </button>
         </nav>
     </div>
@@ -217,15 +221,14 @@
             </button>
         </div>
         <div class="max-w-2xl w-full mx-auto flex-1 overflow-y-auto px-4 py-4 no-scrollbar">
-            <p id="searchMeta" class="text-[11px] font-semibold text-taupe mb-3">Popüler aramalar: Flat White, Hibiscus, San Sebastian</p>
+            <p id="searchMeta" class="text-[11px] font-semibold text-taupe mb-3">Öne çıkan öneriler</p>
             <div id="searchResults" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
     </div>
 
-    <!-- 7. Modern Product Detail Bottom Sheet Modal -->
+    <!-- 7. Read-Only Modern Product Detail Bottom Sheet Modal -->
     <div id="itemModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 backdrop-blur-xs p-0 sm:p-4" onclick="closeOnBackdrop(event, 'itemModal')">
         <div class="w-full max-w-[440px] max-h-[90vh] overflow-y-auto no-scrollbar bg-surface rounded-t-3xl sm:rounded-3xl shadow-2xl animate-sheet-up">
-            <!-- Large Visual Header -->
             <div id="modalHero" class="relative h-52 w-full flex items-center justify-center overflow-hidden">
                 <div id="modalHeroArt" class="w-full h-full flex items-center justify-center"></div>
                 <button onclick="closeItemModal()" aria-label="Kapat"
@@ -235,7 +238,6 @@
                 <div id="modalBadge" class="absolute top-4 left-4"></div>
             </div>
 
-            <!-- Modal Body -->
             <div class="p-5 pb-7">
                 <div class="flex items-start justify-between gap-3">
                     <div>
@@ -247,82 +249,149 @@
 
                 <p id="modalDesc" class="text-[13px] text-taupe leading-relaxed mt-3"></p>
 
-                <!-- Calorie & Allergen Tags -->
                 <div class="flex flex-wrap items-center gap-2 mt-3.5">
                     <span id="modalCalorie" class="text-[11px] font-medium text-taupe bg-canvas border border-hairline px-2.5 py-1 rounded-full"></span>
                     <span id="modalAllergen" class="text-[11px] font-medium text-taupe bg-canvas border border-hairline px-2.5 py-1 rounded-full"></span>
                 </div>
 
-                <!-- Interactive Option Chips: Boyut -->
                 <div id="sizeGroup" class="mt-5 pt-4 border-t border-hairline">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Boyut</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Boyut Seçenekleri</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectSize('Küçük', -10)" data-size="Küçük" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
-                        <button type="button" onclick="selectSize('Orta', 0)" data-size="Orta" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
-                        <button type="button" onclick="selectSize('Büyük', 25)" data-size="Büyük" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
+                        <div class="py-2 px-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold text-center text-ink">
+                            Küçük <span class="block text-[10px] text-taupe font-medium">-10 ₺</span>
+                        </div>
+                        <div class="py-2 px-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold text-center text-ink">
+                            Orta <span class="block text-[10px] text-taupe font-medium">Standart</span>
+                        </div>
+                        <div class="py-2 px-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold text-center text-ink">
+                            Büyük <span class="block text-[10px] text-taupe font-medium">+25 ₺</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Interactive Option Chips: Süt -->
                 <div id="milkGroup" class="mt-4">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Süt Tercihi</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <button type="button" onclick="selectMilk('Normal', 0)" data-milk="Normal" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
-                        <button type="button" onclick="selectMilk('Yulaf', 25)" data-milk="Yulaf" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
-                        <button type="button" onclick="selectMilk('Badem', 25)" data-milk="Badem" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
-                        <button type="button" onclick="selectMilk('Laktozsuz', 15)" data-milk="Laktozsuz" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Süt Alternatifleri</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="py-1.5 px-3 rounded-xl bg-canvas border border-hairline text-[11px] font-semibold text-ink">Normal <span class="text-taupe font-normal">(Standart)</span></span>
+                        <span class="py-1.5 px-3 rounded-xl bg-canvas border border-hairline text-[11px] font-semibold text-ink">Laktozsuz <span class="text-taupe font-normal">(+15 ₺)</span></span>
+                        <span class="py-1.5 px-3 rounded-xl bg-canvas border border-hairline text-[11px] font-semibold text-ink">Yulaf <span class="text-taupe font-normal">(+25 ₺)</span></span>
+                        <span class="py-1.5 px-3 rounded-xl bg-canvas border border-hairline text-[11px] font-semibold text-ink">Badem <span class="text-taupe font-normal">(+25 ₺)</span></span>
                     </div>
                 </div>
 
-                <!-- Action Bar -->
-                <div class="flex items-center gap-3 mt-6">
-                    <div class="flex items-center bg-canvas border border-hairline rounded-2xl p-1">
-                        <button onclick="changeQty(-1)" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink hover:bg-surface transition">
-                            <i data-lucide="minus" class="w-4 h-4"></i>
-                        </button>
-                        <span id="modalQty" class="w-7 text-center text-sm font-bold text-ink">1</span>
-                        <button onclick="changeQty(1)" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink hover:bg-surface transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                    <button onclick="addModalToCart()" class="flex-1 bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm py-3.5 px-4 rounded-2xl transition active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-luuq/20">
-                        <span>Listeme Ekle</span>
-                        <span id="modalTotalPrice" class="opacity-90"></span>
-                    </button>
-                </div>
+                <button onclick="closeItemModal()" class="w-full mt-6 py-3 rounded-2xl bg-ink hover:bg-luuq text-white font-display font-bold text-sm transition active:scale-[0.98]">
+                    Kapat
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- 8. Slide-Up Order Note Drawer ("Listem") -->
-    <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 backdrop-blur-xs p-0 sm:p-4" onclick="closeOnBackdrop(event, 'cartDrawer')">
-        <div class="w-full max-w-[440px] max-h-[85vh] flex flex-col bg-surface rounded-t-3xl sm:rounded-3xl p-5 pb-6 shadow-2xl animate-sheet-up">
-            <div class="flex items-center justify-between pb-3 border-b border-hairline">
+    <!-- 8. LUUQ Club Sadakat Sistemi (Digital Stamp Card) Modal -->
+    <div id="loyaltyModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-xs p-0 sm:p-4" onclick="closeOnBackdrop(event, 'loyaltyModal')">
+        <div class="w-full max-w-[440px] max-h-[92vh] overflow-y-auto no-scrollbar bg-surface rounded-t-3xl sm:rounded-3xl p-5 pb-7 shadow-2xl animate-sheet-up">
+            <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
                 <div>
-                    <h3 class="font-display text-lg font-bold text-ink">Listem</h3>
-                    <p class="text-[11px] text-taupe">Siparişinizi baristamıza göstermek için masa notu.</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-luuq">LUUQ Club</p>
+                    <h3 id="loyaltyModalTitle" class="font-display text-lg font-bold text-ink leading-tight">Dijital Damga Kartım</h3>
                 </div>
-                <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink">
+                <button onclick="closeLoyaltyModal()" class="w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div id="cartList" class="flex-1 overflow-y-auto py-3.5 space-y-2.5 no-scrollbar"></div>
+            <!-- A) Giriş / Üye Ol Ekranı -->
+            <div id="loyaltyAuthView" class="mt-4">
+                <div class="bg-canvas border border-hairline rounded-2xl p-4 text-center mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-luuqSoft text-luuq flex items-center justify-center mx-auto mb-2.5">
+                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-ink">LUUQ Club'a Katıl</h4>
+                    <p class="text-[11px] text-taupe mt-1 leading-relaxed">
+                        Damgalarının telefonunda kaybolmaması ve 6. kahveni ücretsiz alman için hızlıca hesabını oluştur.
+                    </p>
+                </div>
 
-            <div class="pt-3 border-t border-hairline">
-                <div class="flex items-center justify-between mb-3.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Toplam</span>
-                    <span id="cartTotal" class="font-display text-xl font-extrabold text-luuq">0 ₺</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="copyCartNote()" class="py-3 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-bold text-ink transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        Notu Kopyala
+                <form onsubmit="handleLoyaltyLogin(event)" class="space-y-3">
+                    <div>
+                        <label for="memberNameInput" class="block text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">Ad Soyad</label>
+                        <input id="memberNameInput" type="text" required placeholder="Örn: Ahmet Yılmaz"
+                               class="w-full bg-canvas border border-hairline focus:border-ink rounded-xl px-3.5 py-2.5 text-sm text-ink outline-none transition">
+                    </div>
+                    <div>
+                        <label for="memberPhoneInput" class="block text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">Telefon Numarası</label>
+                        <input id="memberPhoneInput" type="tel" required placeholder="05XX XXX XX XX"
+                               class="w-full bg-canvas border border-hairline focus:border-ink rounded-xl px-3.5 py-2.5 text-sm text-ink outline-none transition">
+                    </div>
+                    <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm transition active:scale-[0.98] shadow-lg shadow-luuq/20">
+                        Hesap Oluştur / Giriş Yap
                     </button>
-                    <button onclick="clearCart()" class="py-3 rounded-2xl bg-ink hover:bg-luuq text-white text-xs font-bold transition">
-                        Listeyi Temizle
-                    </button>
+                </form>
+                <p class="text-[10px] text-taupe/80 text-center mt-3">
+                    Demo sürümünde bilgiler yalnızca bu cihazda saklanır, SMS doğrulaması gönderilmez.
+                </p>
+            </div>
+
+            <!-- B) Giriş Yapmış Üye Kart Ekranı -->
+            <div id="loyaltyCardView" class="hidden">
+                <div class="mt-4 rounded-3xl p-5 text-white relative overflow-hidden shadow-xl"
+                     style="background: linear-gradient(135deg, #211B17 0%, #5B1C15 100%);">
+                    <svg viewBox="0 0 44 24" class="w-40 h-20 text-white/[0.07] absolute -right-6 -top-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M 9 5 A 7 7 0 0 1 9 19" /><path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
+                        <circle cx="22" cy="12" r="6" />
+                        <path d="M 35 5 A 7 7 0 0 0 35 19" /><path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
+                    </svg>
+
+                    <div class="flex items-center justify-between relative z-10">
+                        <div>
+                            <span class="font-display font-extrabold tracking-[0.16em] text-sm">LUUQ</span>
+                            <span id="cardMemberInfo" class="block text-[10px] tracking-wide text-amber-100/90 font-medium mt-0.5">Üye</span>
+                        </div>
+                        <span id="cardCounterBadge" class="text-[11px] font-bold bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-1 rounded-full">
+                            4 / 6
+                        </span>
+                    </div>
+
+                    <div id="stampGrid" class="grid grid-cols-3 gap-2.5 mt-5 relative z-10"></div>
+
+                    <div class="mt-5 relative z-10">
+                        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                            <div id="stampProgressBar" class="h-full bg-amber-200 rounded-full transition-all duration-300" style="width: 66%;"></div>
+                        </div>
+                        <p id="stampStatusText" class="text-xs font-medium text-white/90 mt-2.5">
+                            6. kahven bizden! Kalan: 2 kahve
+                        </p>
+                    </div>
                 </div>
+
+                <div id="rewardBanner" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center animate-fade-in">
+                    <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                    <p class="font-display font-bold text-sm text-emerald-900">Tebrikler! 1 Ücretsiz Kahve Kazandınız</p>
+                    <p class="text-[11px] text-emerald-700 mt-1">Baristamıza aşağıdaki hediye kodunu gösterin:</p>
+                    <div class="inline-block mt-2 bg-white border border-emerald-300 px-4 py-1.5 rounded-xl font-mono font-extrabold text-sm tracking-widest text-emerald-800">
+                        LUUQ-FREE-6
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-2.5">
+                    <button id="addStampBtn" onclick="addDemoStamp()" class="w-full py-3 rounded-2xl bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm transition active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-luuq/20">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>Kasa Kodu ile Damga Ekle (Demo)</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="resetStamps()" class="py-2.5 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-semibold text-taupe hover:text-ink transition">
+                            Kartı Sıfırla
+                        </button>
+                        <button onclick="logoutLoyalty()" class="py-2.5 rounded-2xl bg-canvas hover:bg-red-50 border border-hairline hover:border-red-200 text-xs font-semibold text-taupe hover:text-red-700 transition">
+                            Çıkış Yap
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-taupe leading-relaxed text-center mt-4 px-2">
+                    Gerçek kullanımda her alışverişte kasa QR kodu veya 4 haneli günlük kod ile damga eklenir.
+                </p>
             </div>
         </div>
     </div>
@@ -362,7 +431,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 animate-fade-in">
         <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span id="toastText">Eklendi</span>
+        <span id="toastText">Tamam</span>
     </div>
 
     <script>
@@ -376,7 +445,7 @@
             { id: 'dessert', name: 'Tatlı' }
         ];
 
-        // Realistic Mersin Cafe Menu Data with Zero-Break Art Gradients + Optional Image URLs
+        // Menu Data
         const MENU_ITEMS = [
             {
                 id: 1,
@@ -390,7 +459,6 @@
                 calorie: '130 kcal',
                 allergen: 'Süt ürünü',
                 gradient: 'linear-gradient(145deg, #E9DDD0 0%, #D1B8A2 100%)',
-                accent: '#5B3A29',
                 img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: true
@@ -407,7 +475,6 @@
                 calorie: '75 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #9C313B 0%, #641B22 100%)',
-                accent: '#FFF6F4',
                 img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: false
@@ -424,7 +491,6 @@
                 calorie: '420 kcal',
                 allergen: 'Gluten, süt ürünü',
                 gradient: 'linear-gradient(145deg, #EFE3D3 0%, #D8BA9B 100%)',
-                accent: '#5A3D28',
                 img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -441,7 +507,6 @@
                 calorie: '5 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #473228 0%, #261B15 100%)',
-                accent: '#F3E8DE',
                 img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -458,7 +523,6 @@
                 calorie: '85 kcal',
                 allergen: 'Süt ürünü',
                 gradient: 'linear-gradient(145deg, #DFCFC0 0%, #C2A48A 100%)',
-                accent: '#4A3123',
                 img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: true
@@ -475,7 +539,6 @@
                 calorie: '5 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #EAE0D5 0%, #CFC0B1 100%)',
-                accent: '#4E392C',
                 img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -492,7 +555,6 @@
                 calorie: '210 kcal',
                 allergen: 'Süt ürünü',
                 gradient: 'linear-gradient(145deg, #E8D5C4 0%, #C8A589 100%)',
-                accent: '#493022',
                 img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: true
@@ -509,7 +571,6 @@
                 calorie: '10 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #D5C3B3 0%, #AE917A 100%)',
-                accent: '#2B1F18',
                 img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: false
@@ -526,7 +587,6 @@
                 calorie: '10 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #E2DCD5 0%, #C7BEB3 100%)',
-                accent: '#302620',
                 img: 'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: false
@@ -543,7 +603,6 @@
                 calorie: '95 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #F1DAC0 0%, #D9A26B 100%)',
-                accent: '#4F3116',
                 img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -560,7 +619,6 @@
                 calorie: '65 kcal',
                 allergen: 'Vegan · Alerjensiz',
                 gradient: 'linear-gradient(145deg, #DCE7D7 0%, #AFC4A6 100%)',
-                accent: '#274222',
                 img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
                 hasSize: true,
                 hasMilk: false
@@ -577,7 +635,6 @@
                 calorie: '280 kcal',
                 allergen: 'Gluten, süt, yumurta',
                 gradient: 'linear-gradient(145deg, #F1DFC7 0%, #DAB88E 100%)',
-                accent: '#593C1E',
                 img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -594,7 +651,6 @@
                 calorie: '390 kcal',
                 allergen: 'Gluten, süt, yumurta',
                 gradient: 'linear-gradient(145deg, #EFE0CE 0%, #D2B290 100%)',
-                accent: '#4E341D',
                 img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -611,7 +667,6 @@
                 calorie: '340 kcal',
                 allergen: 'Gluten, süt, yumurta',
                 gradient: 'linear-gradient(145deg, #E8D5C5 0%, #C6A285 100%)',
-                accent: '#472E1E',
                 img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80',
                 hasSize: false,
                 hasMilk: false
@@ -620,23 +675,38 @@
 
         // State
         let activeCategory = 'all';
-        let cart = []; // { key, id, name, size, milk, unitPrice, qty }
-        let currentItem = null;
-        let selSize = 'Orta';
-        let selSizeExtra = 0;
-        let selMilk = 'Normal';
-        let selMilkExtra = 0;
-        let selQty = 1;
+        const STAMP_KEY = 'luuq_club_stamps_v1';
+        const MEMBER_KEY = 'luuq_club_member_v1';
+        const MAX_STAMPS = 6;
+        let currentMember = (() => {
+            try {
+                const raw = localStorage.getItem(MEMBER_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        })();
+        let stampCount = (() => {
+            try {
+                const saved = localStorage.getItem(STAMP_KEY);
+                const parsed = saved !== null ? parseInt(saved, 10) : 4;
+                return Number.isNaN(parsed) ? 4 : Math.max(0, Math.min(MAX_STAMPS, parsed));
+            } catch (e) {
+                return 4;
+            }
+        })();
 
         document.addEventListener('DOMContentLoaded', () => {
             renderStories();
             renderCategories();
             renderMenuGrid();
-            lucide.createIcons();
+            updateLoyaltyUI();
+            if (window.lucide) lucide.createIcons();
         });
 
         function renderStories() {
             const strip = document.getElementById('storyStrip');
+            if (!strip) return;
             const featured = MENU_ITEMS.filter(i => i.featured);
             strip.innerHTML = featured.map(item => `
                 <button onclick="openItemModal(${item.id})"
@@ -662,6 +732,7 @@
 
         function renderCategories() {
             const nav = document.getElementById('categoryPills');
+            if (!nav) return;
             nav.innerHTML = CATEGORIES.map(cat => {
                 const active = cat.id === activeCategory;
                 return `
@@ -686,17 +757,17 @@
             const grid = document.getElementById('menuGrid');
             const title = document.getElementById('gridTitle');
             const count = document.getElementById('gridCount');
+            if (!grid) return;
 
             const cat = CATEGORIES.find(c => c.id === activeCategory);
             const items = activeCategory === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
 
-            title.textContent = cat.id === 'all' ? 'Tüm Menü' : cat.name;
-            count.textContent = `${items.length} ürün`;
+            if (title && cat) title.textContent = cat.id === 'all' ? 'Tüm Menü' : cat.name;
+            if (count) count.textContent = `${items.length} ürün`;
 
             grid.innerHTML = items.map(item => `
                 <article onclick="openItemModal(${item.id})"
                     class="menu-card bg-surface border border-hairline rounded-2xl p-2 flex flex-col cursor-pointer">
-                    <!-- Top 4:3 Visual Area -->
                     <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shrink-0"
                          style="background: ${item.gradient};">
                         <img src="${item.img}" alt="${item.name}" loading="lazy"
@@ -708,51 +779,34 @@
                                 ${item.badge}
                             </span>` : ''}
                     </div>
-
-                    <!-- Bottom Compact Info -->
                     <div class="flex-1 flex flex-col justify-between pt-2.5 px-1 pb-1">
                         <div>
                             <h4 class="font-display font-bold text-[13px] sm:text-sm text-ink leading-snug line-clamp-1">${item.name}</h4>
                             <p class="text-[11px] text-taupe leading-snug line-clamp-1 mt-0.5">${item.note}</p>
                         </div>
-
                         <div class="flex items-center justify-between mt-3">
                             <span class="font-display font-extrabold text-[14px] text-luuq">${item.price} ₺</span>
-                            <button type="button" onclick="event.stopPropagation(); quickAdd(${item.id})" aria-label="${item.name} ekle"
-                                class="w-8 h-8 rounded-full bg-canvas hover:bg-ink text-ink hover:text-white border border-hairline hover:border-ink flex items-center justify-center transition active:scale-90">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                            </button>
+                            <span class="text-[10px] font-semibold text-taupe flex items-center gap-0.5">
+                                İncele
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
                         </div>
                     </div>
                 </article>
             `).join('');
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
-        function quickAdd(id) {
-            const item = MENU_ITEMS.find(i => i.id === id);
-            if (!item) return;
-            pushToCart(item, item.hasSize ? 'Orta' : null, 0, item.hasMilk ? 'Normal' : null, 0, 1);
-            showToast(`${item.name} eklendi`);
-        }
-
-        // Product Detail Modal
+        // Read-Only Product Detail Modal
         function openItemModal(id) {
             const item = MENU_ITEMS.find(i => i.id === id);
             if (!item) return;
-            currentItem = item;
-            selSize = 'Orta';
-            selSizeExtra = 0;
-            selMilk = item.hasMilk ? 'Normal' : null;
-            selMilkExtra = 0;
-            selQty = 1;
 
             const hero = document.getElementById('modalHero');
             hero.style.background = item.gradient;
-            document.getElementById('modalHeroArt').innerHTML = `
-                <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
-            `;
+            document.getElementById('modalHeroArt').innerHTML =
+                `<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">`;
 
             document.getElementById('modalBadge').innerHTML = item.badge
                 ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badge === 'İmza' ? 'bg-luuq text-white' : 'bg-white text-ink'}">${item.badge}</span>`
@@ -767,161 +821,175 @@
             document.getElementById('sizeGroup').classList.toggle('hidden', !item.hasSize);
             document.getElementById('milkGroup').classList.toggle('hidden', !item.hasMilk);
 
-            updateModalUI();
             document.getElementById('itemModal').classList.remove('hidden');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeItemModal() {
             document.getElementById('itemModal').classList.add('hidden');
         }
 
-        function selectSize(size, extra) {
-            selSize = size;
-            selSizeExtra = extra;
-            updateModalUI();
+        // LUUQ Club Sadakat Sistemi
+        function saveStamps() {
+            try {
+                localStorage.setItem(STAMP_KEY, String(stampCount));
+            } catch (e) {
+                // iframe storage restriction fallback
+            }
         }
 
-        function selectMilk(milk, extra) {
-            selMilk = milk;
-            selMilkExtra = extra;
-            updateModalUI();
+        function saveMember() {
+            try {
+                if (currentMember) localStorage.setItem(MEMBER_KEY, JSON.stringify(currentMember));
+                else localStorage.removeItem(MEMBER_KEY);
+            } catch (e) {
+                // iframe storage restriction fallback
+            }
         }
 
-        function changeQty(delta) {
-            selQty = Math.max(1, selQty + delta);
-            updateModalUI();
+        function handleLoyaltyLogin(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('memberNameInput');
+            const phoneInput = document.getElementById('memberPhoneInput');
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            if (!name || !phone) return;
+
+            currentMember = { name, phone };
+            saveMember();
+            updateLoyaltyUI();
+            showToast(`Hoş geldin, ${name.split(' ')[0]}!`);
         }
 
-        function updateModalUI() {
-            if (!currentItem) return;
-            const sizeExtras = { 'Küçük': -10, 'Orta': 0, 'Büyük': 25 };
-            document.querySelectorAll('.size-chip').forEach(btn => {
-                const s = btn.getAttribute('data-size');
-                const active = s === selSize;
-                const ex = sizeExtras[s];
-                btn.innerHTML = `${s} <span class="block text-[10px] opacity-75">${ex === 0 ? 'Standart' : (ex > 0 ? `+${ex} ₺` : `${ex} ₺`)}</span>`;
-                btn.className = `size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center ${
-                    active ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-hairline hover:border-taupe/50'
-                }`;
-            });
-
-            const milkExtras = { 'Normal': 0, 'Yulaf': 25, 'Badem': 25, 'Laktozsuz': 15 };
-            document.querySelectorAll('.milk-chip').forEach(btn => {
-                const m = btn.getAttribute('data-milk');
-                const active = m === selMilk;
-                const ex = milkExtras[m];
-                btn.innerHTML = `${m} <span class="block text-[10px] opacity-75">${ex === 0 ? 'Ücretsiz' : `+${ex} ₺`}</span>`;
-                btn.className = `milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center ${
-                    active ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-hairline hover:border-taupe/50'
-                }`;
-            });
-
-            const unit = currentItem.price + (currentItem.hasSize ? selSizeExtra : 0) + (currentItem.hasMilk ? selMilkExtra : 0);
-            document.getElementById('modalQty').textContent = selQty;
-            document.getElementById('modalTotalPrice').textContent = `· ${unit * selQty} ₺`;
+        function logoutLoyalty() {
+            currentMember = null;
+            saveMember();
+            updateLoyaltyUI();
+            showToast('Hesaptan çıkış yapıldı');
         }
 
-        function addModalToCart() {
-            if (!currentItem) return;
-            pushToCart(
-                currentItem,
-                currentItem.hasSize ? selSize : null,
-                currentItem.hasSize ? selSizeExtra : 0,
-                currentItem.hasMilk ? selMilk : null,
-                currentItem.hasMilk ? selMilkExtra : 0,
-                selQty
-            );
-            showToast(`${selQty}x ${currentItem.name} eklendi`);
-            closeItemModal();
+        function maskPhone(phone) {
+            const digits = phone.replace(/\D/g, '');
+            if (digits.length < 4) return phone;
+            return `${digits.slice(0, 4)} ••• ${digits.slice(-2)}`;
         }
 
-        function pushToCart(item, size, sizeExtra, milk, milkExtra, qty) {
-            const key = `${item.id}_${size || 'std'}_${milk || 'none'}`;
-            const unitPrice = item.price + sizeExtra + milkExtra;
-            const found = cart.find(c => c.key === key);
-            if (found) found.qty += qty;
-            else cart.push({ key, id: item.id, name: item.name, size, milk, unitPrice, qty });
-            updateDockBadge();
+        function openLoyaltyModal() {
+            updateLoyaltyUI();
+            document.getElementById('loyaltyModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
 
-        function updateDockBadge() {
-            const totalQty = cart.reduce((s, c) => s + c.qty, 0);
-            const badge = document.getElementById('dockCartBadge');
-            badge.textContent = totalQty;
-            badge.classList.toggle('hidden', totalQty === 0);
+        function closeLoyaltyModal() {
+            document.getElementById('loyaltyModal').classList.add('hidden');
         }
 
-        // Cart Drawer
-        function openCartDrawer() {
-            renderCart();
-            document.getElementById('cartDrawer').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeCartDrawer() {
-            document.getElementById('cartDrawer').classList.add('hidden');
-        }
-
-        function renderCart() {
-            const list = document.getElementById('cartList');
-            const totalEl = document.getElementById('cartTotal');
-            if (cart.length === 0) {
-                list.innerHTML = `<p class="text-sm text-taupe text-center py-10">Listeniz henüz boş. Menüden ürün ekleyebilirsiniz.</p>`;
-                totalEl.textContent = '0 ₺';
+        function addDemoStamp() {
+            if (stampCount >= MAX_STAMPS) {
+                showToast('Kartınız zaten dolu! Ödül kodunu kullanabilirsiniz.');
                 return;
             }
-            let total = 0;
-            list.innerHTML = cart.map((c, idx) => {
-                total += c.unitPrice * c.qty;
-                const opts = [c.size, c.milk].filter(Boolean).join(' · ');
-                return `
-                    <div class="flex items-center justify-between gap-3 bg-canvas border border-hairline rounded-2xl p-3">
-                        <div class="min-w-0">
-                            <p class="font-display font-bold text-sm text-ink truncate">${c.name}</p>
-                            ${opts ? `<p class="text-[11px] text-taupe truncate">${opts}</p>` : ''}
-                            <p class="text-xs font-bold text-luuq mt-0.5">${c.unitPrice * c.qty} ₺</p>
-                        </div>
-                        <div class="flex items-center gap-1 bg-surface border border-hairline rounded-xl p-1 shrink-0">
-                            <button onclick="updateCartItem(${idx}, -1)" class="w-7 h-7 rounded-lg flex items-center justify-center text-ink hover:bg-canvas">
-                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
-                            <button onclick="updateCartItem(${idx}, 1)" class="w-7 h-7 rounded-lg flex items-center justify-center text-ink hover:bg-canvas">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            totalEl.textContent = `${total} ₺`;
-            lucide.createIcons();
+            stampCount += 1;
+            saveStamps();
+            updateLoyaltyUI();
+            if (stampCount === MAX_STAMPS) {
+                showToast('Tebrikler! 1 Ücretsiz Kahve Kazandınız');
+            } else {
+                showToast(`Damga eklendi! (${stampCount}/${MAX_STAMPS})`);
+            }
         }
 
-        function updateCartItem(idx, delta) {
-            if (!cart[idx]) return;
-            cart[idx].qty += delta;
-            if (cart[idx].qty <= 0) cart.splice(idx, 1);
-            updateDockBadge();
-            renderCart();
+        function resetStamps() {
+            stampCount = 0;
+            saveStamps();
+            updateLoyaltyUI();
+            showToast('Damga kartı sıfırlandı');
         }
 
-        function clearCart() {
-            cart = [];
-            updateDockBadge();
-            renderCart();
-            showToast('Liste temizlendi');
-        }
+        function updateLoyaltyUI() {
+            const authView = document.getElementById('loyaltyAuthView');
+            const cardView = document.getElementById('loyaltyCardView');
+            const modalTitle = document.getElementById('loyaltyModalTitle');
+            const cardMemberInfo = document.getElementById('cardMemberInfo');
+            const grid = document.getElementById('stampGrid');
+            const counter = document.getElementById('cardCounterBadge');
+            const bannerPill = document.getElementById('bannerStampPill');
+            const progressBar = document.getElementById('stampProgressBar');
+            const statusText = document.getElementById('stampStatusText');
+            const rewardBanner = document.getElementById('rewardBanner');
+            const addBtn = document.getElementById('addStampBtn');
 
-        function copyCartNote() {
-            if (cart.length === 0) return;
-            const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
-            const lines = cart.map(c => {
-                const opts = [c.size, c.milk].filter(Boolean).join(', ');
-                return `• ${c.qty}x ${c.name}${opts ? ` (${opts})` : ''} - ${c.unitPrice * c.qty} ₺`;
-            });
-            copyText(`LUUQ Masa Notu:\n${lines.join('\n')}\nToplam: ${total} ₺`);
-            showToast('Masa notu kopyalandı');
+            if (authView && cardView) {
+                const isLoggedIn = Boolean(currentMember);
+                authView.classList.toggle('hidden', isLoggedIn);
+                cardView.classList.toggle('hidden', !isLoggedIn);
+                if (modalTitle) {
+                    modalTitle.textContent = isLoggedIn ? 'Dijital Damga Kartım' : 'Hesap Oluştur / Giriş';
+                }
+            }
+
+            if (cardMemberInfo && currentMember) {
+                cardMemberInfo.textContent = `${currentMember.name} · ${maskPhone(currentMember.phone)}`;
+            }
+
+            const remaining = Math.max(0, MAX_STAMPS - stampCount);
+            const pct = Math.round((stampCount / MAX_STAMPS) * 100);
+
+            if (counter) counter.textContent = `${stampCount} / ${MAX_STAMPS}`;
+            if (bannerPill) {
+                bannerPill.textContent = !currentMember
+                    ? 'Üye Ol'
+                    : (stampCount === MAX_STAMPS ? 'Ödül Hazır!' : `${stampCount} / ${MAX_STAMPS} Damga`);
+            }
+            if (progressBar) progressBar.style.width = `${pct}%`;
+
+            if (statusText) {
+                statusText.textContent = stampCount === MAX_STAMPS
+                    ? 'Tebrikler! 6. kahveniz ücretsiz.'
+                    : `6. kahven bizden! Kalan: ${remaining} kahve`;
+            }
+
+            if (rewardBanner) rewardBanner.classList.toggle('hidden', stampCount < MAX_STAMPS);
+            if (addBtn) {
+                addBtn.disabled = stampCount >= MAX_STAMPS;
+                addBtn.classList.toggle('opacity-60', stampCount >= MAX_STAMPS);
+                addBtn.classList.toggle('cursor-not-allowed', stampCount >= MAX_STAMPS);
+            }
+
+            if (grid) {
+                let html = '';
+                for (let i = 1; i <= MAX_STAMPS; i++) {
+                    const isGiftSlot = i === MAX_STAMPS;
+                    const filled = i <= stampCount;
+                    if (filled) {
+                        html += `
+                            <div class="h-16 rounded-2xl bg-amber-100/95 text-luuq flex flex-col items-center justify-center shadow-inner transition-all">
+                                <svg viewBox="0 0 44 24" class="w-8 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M 9 5 A 7 7 0 0 1 9 19" /><path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
+                                    <circle cx="22" cy="12" r="6" />
+                                    <path d="M 35 5 A 7 7 0 0 0 35 19" /><path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
+                                </svg>
+                                <span class="text-[9px] font-extrabold uppercase tracking-wider mt-0.5">${isGiftSlot ? 'HEDİYE!' : `${i}. KAHVE`}</span>
+                            </div>
+                        `;
+                    } else if (isGiftSlot) {
+                        html += `
+                            <div class="h-16 rounded-2xl border border-dashed border-amber-200/70 bg-amber-200/10 text-amber-100 flex flex-col items-center justify-center">
+                                <i data-lucide="gift" class="w-5 h-5 mb-0.5"></i>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">HEDİYE</span>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="h-16 rounded-2xl border border-dashed border-white/25 bg-white/5 text-white/40 flex flex-col items-center justify-center">
+                                <span class="font-display font-bold text-sm">${i}</span>
+                            </div>
+                        `;
+                    }
+                }
+                grid.innerHTML = html;
+            }
+            if (window.lucide) lucide.createIcons();
         }
 
         // Search Overlay
@@ -931,7 +999,7 @@
             input.value = '';
             handleSearch('');
             setTimeout(() => input.focus(), 60);
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeSearchOverlay() {
@@ -971,11 +1039,13 @@
         // Wi-Fi Modal
         function openWifiModal() {
             document.getElementById('wifiModal').classList.remove('hidden');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
+
         function closeWifiModal() {
             document.getElementById('wifiModal').classList.add('hidden');
         }
+
         function copyWifi() {
             copyText(document.getElementById('wifiPass').textContent);
             showToast('Wi-Fi şifresi kopyalandı');
@@ -985,9 +1055,11 @@
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
         function closeOnBackdrop(e, id) {
             if (e.target.id === id) document.getElementById(id).classList.add('hidden');
         }
+
         function copyText(text) {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -996,12 +1068,13 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
         }
+
         let toastTimer;
         function showToast(msg) {
             const t = document.getElementById('toast');
             document.getElementById('toastText').textContent = msg;
             t.classList.remove('hidden');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => t.classList.add('hidden'), 2000);
         }
