@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUUQ Coffee Roastery • Mersin QR Menü</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#FAF8F5',       // Crisp alabaster / stone-white
+                        surface: '#FFFFFF',      // Pure white elevated cards
+                        hairline: '#ECE6DF',     // Ultra-subtle warm border
+                        ink: '#1E1A17',          // Deep charcoal-espresso
+                        taupe: '#786E65',        // Muted secondary text
+                        luuq: '#7A241A',         // Signature LUUQ burgundy-terracotta
+                        luuqHover: '#5F1A12',
+                        luuqSoft: '#F6EAE8',
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling & hidden scrollbars */
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF8F5;
+            color: #1E1A17;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism Floating Bottom Dock */
+        .glass-dock {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px -10px rgba(30, 26, 23, 0.16), 0 0 0 1px rgba(236, 230, 223, 0.9);
+        }
+
+        /* Subtle card hover/active lift */
+        .menu-card {
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .menu-card:active {
+            transform: scale(0.975);
+        }
+        @media (hover: hover) {
+            .menu-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 28px -12px rgba(30, 26, 23, 0.12);
+                border-color: #DFD6CC;
+            }
+        }
+
+        /* Animations */
+        @keyframes sheetUp {
+            from { transform: translateY(100%); opacity: 0.5; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-sheet-up {
+            animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-canvas text-ink min-h-screen">
+
+    <!-- Main Fluid Container (Mobile-first, scales cleanly to 3-4 cols on desktop) -->
+    <div class="w-full max-w-6xl mx-auto min-h-screen flex flex-col relative pb-28">
+
+        <!-- 1. Ultra-Clean Minimal Sticky Top Header -->
+        <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-hairline px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Left: Crisp Inline SVG Triple-Moon + Wordmark -->
+            <a href="#top" onclick="event.preventDefault(); scrollToTop();" class="flex items-center gap-2.5 group">
+                <svg viewBox="0 0 44 24" class="w-8 h-5 text-luuq shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <!-- Left crescent -->
+                    <path d="M 9 5 A 7 7 0 0 1 9 19" />
+                    <path d="M 9 5 A 4.8 7 0 0 1 13 12 A 4.8 7 0 0 1 9 19" />
+                    <!-- Center moon -->
+                    <circle cx="22" cy="12" r="6" />
+                    <!-- Right crescent -->
+                    <path d="M 35 5 A 7 7 0 0 0 35 19" />
+                    <path d="M 35 5 A 4.8 7 0 0 0 31 12 A 4.8 7 0 0 0 35 19" />
+                </svg>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-extrabold text-[19px] tracking-[0.14em] text-ink">LUUQ</span>
+                    <span class="text-[9px] font-semibold tracking-[0.2em] uppercase text-taupe mt-0.5">Roastery · Mersin</span>
+                </div>
+            </a>
+
+            <!-- Right: Minimal Live "Açık" Status Dot Indicator -->
+            <div class="inline-flex items-center gap-2 bg-surface border border-hairline rounded-full px-3 py-1.5 shadow-[0_1px_2px_rgba(30,26,23,0.03)]">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                </span>
+                <span class="text-[11px] font-semibold text-ink tracking-wide">Açık</span>
+            </div>
+        </header>
+
+        <!-- 2. Featured Horizontal Story Strip ("İmza Lezzetler") -->
+        <section id="top" class="pt-5 pb-2 px-4 sm:px-6">
+            <div class="flex items-end justify-between mb-3">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-luuq">Seçkimiz</p>
+                    <h2 class="font-display text-lg sm:text-xl font-bold tracking-tight text-ink leading-tight mt-0.5">İmza Lezzetler</h2>
+                </div>
+                <span class="text-[11px] font-medium text-taupe">Kaydır →</span>
+            </div>
+
+            <div id="storyStrip" class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 3. Borderless Horizontal Category Navigation Pills -->
+        <nav class="sticky top-16 z-20 bg-canvas/95 backdrop-blur-md py-3 px-4 sm:px-6 border-b border-hairline/70">
+            <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </nav>
+
+        <!-- 4. MAIN MENU: Sleek 2-Column Vertical Card Grid (3 on md, 4 on lg) -->
+        <main class="flex-1 px-4 sm:px-6 pt-5">
+            <div class="flex items-center justify-between mb-3.5">
+                <h3 id="gridTitle" class="font-display text-base font-bold text-ink tracking-tight">Tüm Menü</h3>
+                <span id="gridCount" class="text-[11px] font-semibold text-taupe bg-surface border border-hairline px-2.5 py-0.5 rounded-full">0 ürün</span>
+            </div>
+
+            <div id="menuGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Minimal Footer -->
+            <footer class="mt-14 pt-6 border-t border-hairline text-center pb-4">
+                <p class="font-display text-xs font-bold tracking-[0.2em] uppercase text-ink">LUUQ Coffee Roastery</p>
+                <p class="text-[11px] text-taupe mt-1">Mersin · Her gün 09:00 – 00:00</p>
+                <a href="https://www.instagram.com/luuq.mersin/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-luuq hover:underline mt-2">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                    @luuq.mersin
+                </a>
+                <p class="text-[10px] text-taupe/75 mt-3">Fiyatlarımıza KDV dahildir. Alerjen bilgisi için baristamıza danışabilirsiniz.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 5. Floating Bottom Glass Navigation Dock (iOS-style frosted pill) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[380px]">
+        <nav class="glass-dock rounded-full px-2 py-1.5 grid grid-cols-4 items-center">
+            <!-- Menü -->
+            <button onclick="scrollToTop()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
+                <i data-lucide="layout-grid" class="w-[18px] h-[18px]"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Menü</span>
+            </button>
+            <!-- Ara -->
+            <button onclick="openSearchOverlay()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
+                <i data-lucide="search" class="w-[18px] h-[18px]"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Ara</span>
+            </button>
+            <!-- Wi-Fi -->
+            <button onclick="openWifiModal()" class="flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
+                <i data-lucide="wifi" class="w-[18px] h-[18px]"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Wi-Fi</span>
+            </button>
+            <!-- Listem (with live badge) -->
+            <button onclick="openCartDrawer()" class="relative flex flex-col items-center justify-center py-1.5 rounded-full text-ink hover:text-luuq transition active:scale-95">
+                <div class="relative">
+                    <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+                    <span id="dockCartBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-luuq text-white text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">0</span>
+                </div>
+                <span class="text-[10px] font-semibold mt-0.5">Listem</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 6. Full-Screen Sleek Search Overlay -->
+    <div id="searchOverlay" class="hidden fixed inset-0 z-50 bg-canvas/98 backdrop-blur-xl flex flex-col animate-fade-in">
+        <div class="max-w-2xl w-full mx-auto px-4 pt-5 pb-3 flex items-center gap-3 border-b border-hairline">
+            <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="searchInput" type="text" placeholder="Espresso, hibiscus, sandviç ara..."
+                       oninput="handleSearch(this.value)"
+                       class="w-full bg-surface border border-hairline focus:border-ink rounded-full py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-taupe/70 outline-none transition">
+            </div>
+            <button onclick="closeSearchOverlay()" class="text-xs font-bold text-ink px-3 py-2 rounded-full hover:bg-hairline/60 transition">
+                Kapat
+            </button>
+        </div>
+        <div class="max-w-2xl w-full mx-auto flex-1 overflow-y-auto px-4 py-4 no-scrollbar">
+            <p id="searchMeta" class="text-[11px] font-semibold text-taupe mb-3">Popüler aramalar: Flat White, Hibiscus, San Sebastian</p>
+            <div id="searchResults" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- 7. Modern Product Detail Bottom Sheet Modal -->
+    <div id="itemModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 backdrop-blur-xs p-0 sm:p-4" onclick="closeOnBackdrop(event, 'itemModal')">
+        <div class="w-full max-w-[440px] max-h-[90vh] overflow-y-auto no-scrollbar bg-surface rounded-t-3xl sm:rounded-3xl shadow-2xl animate-sheet-up">
+            <!-- Large Visual Header -->
+            <div id="modalHero" class="relative h-52 w-full flex items-center justify-center overflow-hidden">
+                <div id="modalHeroArt" class="w-full h-full flex items-center justify-center"></div>
+                <button onclick="closeItemModal()" aria-label="Kapat"
+                        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-ink flex items-center justify-center shadow-sm hover:bg-white transition active:scale-95">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div id="modalBadge" class="absolute top-4 left-4"></div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 pb-7">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 id="modalTitle" class="font-display text-xl font-bold text-ink leading-tight"></h3>
+                        <p id="modalNote" class="text-xs font-medium text-luuq mt-1"></p>
+                    </div>
+                    <span id="modalBasePrice" class="font-display text-lg font-extrabold text-ink shrink-0"></span>
+                </div>
+
+                <p id="modalDesc" class="text-[13px] text-taupe leading-relaxed mt-3"></p>
+
+                <!-- Calorie & Allergen Tags -->
+                <div class="flex flex-wrap items-center gap-2 mt-3.5">
+                    <span id="modalCalorie" class="text-[11px] font-medium text-taupe bg-canvas border border-hairline px-2.5 py-1 rounded-full"></span>
+                    <span id="modalAllergen" class="text-[11px] font-medium text-taupe bg-canvas border border-hairline px-2.5 py-1 rounded-full"></span>
+                </div>
+
+                <!-- Interactive Option Chips: Boyut -->
+                <div id="sizeGroup" class="mt-5 pt-4 border-t border-hairline">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Boyut</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectSize('Küçük', -10)" data-size="Küçük" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
+                        <button type="button" onclick="selectSize('Orta', 0)" data-size="Orta" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
+                        <button type="button" onclick="selectSize('Büyük', 25)" data-size="Büyük" class="size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center"></button>
+                    </div>
+                </div>
+
+                <!-- Interactive Option Chips: Süt -->
+                <div id="milkGroup" class="mt-4">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-taupe mb-2.5">Süt Tercihi</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectMilk('Normal', 0)" data-milk="Normal" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
+                        <button type="button" onclick="selectMilk('Yulaf', 25)" data-milk="Yulaf" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
+                        <button type="button" onclick="selectMilk('Badem', 25)" data-milk="Badem" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
+                        <button type="button" onclick="selectMilk('Laktozsuz', 15)" data-milk="Laktozsuz" class="milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center"></button>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="flex items-center gap-3 mt-6">
+                    <div class="flex items-center bg-canvas border border-hairline rounded-2xl p-1">
+                        <button onclick="changeQty(-1)" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink hover:bg-surface transition">
+                            <i data-lucide="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span id="modalQty" class="w-7 text-center text-sm font-bold text-ink">1</span>
+                        <button onclick="changeQty(1)" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink hover:bg-surface transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button onclick="addModalToCart()" class="flex-1 bg-luuq hover:bg-luuqHover text-white font-display font-bold text-sm py-3.5 px-4 rounded-2xl transition active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-luuq/20">
+                        <span>Listeme Ekle</span>
+                        <span id="modalTotalPrice" class="opacity-90"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Slide-Up Order Note Drawer ("Listem") -->
+    <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 backdrop-blur-xs p-0 sm:p-4" onclick="closeOnBackdrop(event, 'cartDrawer')">
+        <div class="w-full max-w-[440px] max-h-[85vh] flex flex-col bg-surface rounded-t-3xl sm:rounded-3xl p-5 pb-6 shadow-2xl animate-sheet-up">
+            <div class="flex items-center justify-between pb-3 border-b border-hairline">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-ink">Listem</h3>
+                    <p class="text-[11px] text-taupe">Siparişinizi baristamıza göstermek için masa notu.</p>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="cartList" class="flex-1 overflow-y-auto py-3.5 space-y-2.5 no-scrollbar"></div>
+
+            <div class="pt-3 border-t border-hairline">
+                <div class="flex items-center justify-between mb-3.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Toplam</span>
+                    <span id="cartTotal" class="font-display text-xl font-extrabold text-luuq">0 ₺</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyCartNote()" class="py-3 rounded-2xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-bold text-ink transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        Notu Kopyala
+                    </button>
+                    <button onclick="clearCart()" class="py-3 rounded-2xl bg-ink hover:bg-luuq text-white text-xs font-bold transition">
+                        Listeyi Temizle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Minimal Wi-Fi Copy Modal -->
+    <div id="wifiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/45 backdrop-blur-xs p-4" onclick="closeOnBackdrop(event, 'wifiModal')">
+        <div class="w-full max-w-[330px] bg-surface border border-hairline rounded-3xl p-6 text-center shadow-2xl animate-fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-luuqSoft text-luuq flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="wifi" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Misafir Wi-Fi</h3>
+            <p class="text-xs text-taupe mt-0.5">LUUQ Coffee Roastery</p>
+
+            <div class="bg-canvas border border-hairline rounded-2xl p-3.5 mt-4 text-left space-y-2.5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-taupe block">Ağ Adı</span>
+                    <span class="text-sm font-bold text-ink">LUUQ_ROASTERY</span>
+                </div>
+                <div class="h-px bg-hairline"></div>
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-taupe block">Şifre</span>
+                        <span id="wifiPass" class="text-sm font-mono font-bold text-luuq">luuqmersin2027</span>
+                    </div>
+                    <button onclick="copyWifi()" class="bg-ink hover:bg-luuq text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition active:scale-95">
+                        Kopyala
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="closeWifiModal()" class="w-full mt-4 py-2.5 rounded-xl bg-canvas hover:bg-hairline/70 border border-hairline text-xs font-bold text-ink transition">
+                Kapat
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 animate-fade-in">
+        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span id="toastText">Eklendi</span>
+    </div>
+
+    <script>
+        // Categories
+        const CATEGORIES = [
+            { id: 'all', name: 'Tümü' },
+            { id: 'hot', name: 'Sıcak Kahve' },
+            { id: 'cold', name: 'Soğuk Kahve' },
+            { id: 'refresh', name: 'Hibiscus & Refresh' },
+            { id: 'bakery', name: 'Fırın & Sandviç' },
+            { id: 'dessert', name: 'Tatlı' }
+        ];
+
+        // Realistic Mersin Cafe Menu Data with Zero-Break Art Gradients + Optional Image URLs
+        const MENU_ITEMS = [
+            {
+                id: 1,
+                category: 'hot',
+                featured: true,
+                name: 'Flat White',
+                note: 'Bitter çikolata, fındık',
+                desc: 'Kendi kavrumumuz çift shot espresso üzerinde ipeksi mikro süt köpüğü ve zarif latte art.',
+                price: 135,
+                badge: 'İmza',
+                calorie: '130 kcal',
+                allergen: 'Süt ürünü',
+                gradient: 'linear-gradient(145deg, #E9DDD0 0%, #D1B8A2 100%)',
+                accent: '#5B3A29',
+                img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: true
+            },
+            {
+                id: 2,
+                category: 'refresh',
+                featured: true,
+                name: 'Berry Hibiscus',
+                note: 'Orman meyveleri, nane',
+                desc: 'Taze demlenmiş hibiscus çayı, böğürtlen ve frambuaz özüyle hazırlanan yakut renkli imza serinletici.',
+                price: 145,
+                badge: 'İmza',
+                calorie: '75 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #9C313B 0%, #641B22 100%)',
+                accent: '#FFF6F4',
+                img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: false
+            },
+            {
+                id: 3,
+                category: 'bakery',
+                featured: true,
+                name: 'Ekşi Mayalı Hindi Füme',
+                note: 'Roka, kapya biber, kaşar',
+                desc: 'Üzeri çıtır peynirli ekşi mayalı ekmek arasında tütsülenmiş hindi füme, taze roka ve hafif hardal sos.',
+                price: 235,
+                badge: 'İmza',
+                calorie: '420 kcal',
+                allergen: 'Gluten, süt ürünü',
+                gradient: 'linear-gradient(145deg, #EFE3D3 0%, #D8BA9B 100%)',
+                accent: '#5A3D28',
+                img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 4,
+                category: 'hot',
+                featured: false,
+                name: 'Espresso',
+                note: 'Karamel, kakao çekirdeği',
+                desc: 'LUUQ özel harman çekirdeklerinden taze çekilmiş, yoğun gövdeli ve kremalı tek/çift shot.',
+                price: 95,
+                badge: '',
+                calorie: '5 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #473228 0%, #261B15 100%)',
+                accent: '#F3E8DE',
+                img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 5,
+                category: 'hot',
+                featured: false,
+                name: 'Cortado',
+                note: 'Kavrulmuş badem, dengeli',
+                desc: 'Eşit miktarda yoğun espresso ve ılık sütün kusursuz dengesi.',
+                price: 125,
+                badge: '',
+                calorie: '85 kcal',
+                allergen: 'Süt ürünü',
+                gradient: 'linear-gradient(145deg, #DFCFC0 0%, #C2A48A 100%)',
+                accent: '#4A3123',
+                img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: true
+            },
+            {
+                id: 6,
+                category: 'hot',
+                featured: false,
+                name: 'V60 Pour Over',
+                note: 'Yasemin, bergamot',
+                desc: 'Tek kökenli mevsimsel Etiyopya çekirdeklerinden berrak ve aromatik el demlemesi.',
+                price: 145,
+                badge: 'Yeni',
+                calorie: '5 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #EAE0D5 0%, #CFC0B1 100%)',
+                accent: '#4E392C',
+                img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 7,
+                category: 'cold',
+                featured: false,
+                name: 'Iced Spanish Latte',
+                note: 'Karamelize süt, yoğun',
+                desc: 'Tatlı yoğunlaştırılmış süt, çift shot espresso ve kristal buz ile kadifemsi soğuk kahve.',
+                price: 165,
+                badge: 'İmza',
+                calorie: '210 kcal',
+                allergen: 'Süt ürünü',
+                gradient: 'linear-gradient(145deg, #E8D5C4 0%, #C8A589 100%)',
+                accent: '#493022',
+                img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: true
+            },
+            {
+                id: 8,
+                category: 'cold',
+                featured: false,
+                name: 'Cold Brew',
+                note: 'Kakao, düşük asidite',
+                desc: '18 saat soğuk suda yavaş demlenmiş, ferah ve yumuşak içimli kahve.',
+                price: 140,
+                badge: '',
+                calorie: '10 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #D5C3B3 0%, #AE917A 100%)',
+                accent: '#2B1F18',
+                img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: false
+            },
+            {
+                id: 9,
+                category: 'cold',
+                featured: false,
+                name: 'Iced Americano',
+                note: 'Temiz, ferah, net',
+                desc: 'Çift shot espresso, soğuk su ve buz ile klasik serinletici.',
+                price: 120,
+                badge: '',
+                calorie: '10 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #E2DCD5 0%, #C7BEB3 100%)',
+                accent: '#302620',
+                img: 'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: false
+            },
+            {
+                id: 10,
+                category: 'refresh',
+                featured: false,
+                name: 'Citrus Espresso Tonic',
+                note: 'Portakal, biberiye',
+                desc: 'Narenciye tonik, taze Mersin portakalı kabuğu ve sıcak espresso buluşması.',
+                price: 165,
+                badge: 'Yeni',
+                calorie: '95 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #F1DAC0 0%, #D9A26B 100%)',
+                accent: '#4F3116',
+                img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 11,
+                category: 'refresh',
+                featured: false,
+                name: 'Cool Lime Mint',
+                note: 'Taze misket limonu, nane',
+                desc: 'Sıcak Mersin günleri için ferahlatıcı misket limonu ve ezilmiş taze nane.',
+                price: 135,
+                badge: '',
+                calorie: '65 kcal',
+                allergen: 'Vegan · Alerjensiz',
+                gradient: 'linear-gradient(145deg, #DCE7D7 0%, #AFC4A6 100%)',
+                accent: '#274222',
+                img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+                hasSize: true,
+                hasMilk: false
+            },
+            {
+                id: 12,
+                category: 'bakery',
+                featured: false,
+                name: 'Tereyağlı Kruvasan',
+                note: 'Çıtır katlar, taze pişmiş',
+                desc: 'Fransız tereyağı ile her sabah fırınımızda pişirilen altın rengi kruvasan.',
+                price: 130,
+                badge: '',
+                calorie: '280 kcal',
+                allergen: 'Gluten, süt, yumurta',
+                gradient: 'linear-gradient(145deg, #F1DFC7 0%, #DAB88E 100%)',
+                accent: '#593C1E',
+                img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 13,
+                category: 'dessert',
+                featured: false,
+                name: 'San Sebastian',
+                note: 'Akışkan merkez, çikolata',
+                desc: 'İçi kremamsı yanık Basque cheesecake, yanında sıcak sütlü Belçika çikolatası.',
+                price: 195,
+                badge: 'İmza',
+                calorie: '390 kcal',
+                allergen: 'Gluten, süt, yumurta',
+                gradient: 'linear-gradient(145deg, #EFE0CE 0%, #D2B290 100%)',
+                accent: '#4E341D',
+                img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            },
+            {
+                id: 14,
+                category: 'dessert',
+                featured: false,
+                name: 'LUUQ Tiramisu',
+                note: 'Espresso, mascarpone',
+                desc: 'Kendi espressomuzla ıslatılmış kedi dili ve hafif mascarpone kreması.',
+                price: 185,
+                badge: 'Yeni',
+                calorie: '340 kcal',
+                allergen: 'Gluten, süt, yumurta',
+                gradient: 'linear-gradient(145deg, #E8D5C5 0%, #C6A285 100%)',
+                accent: '#472E1E',
+                img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80',
+                hasSize: false,
+                hasMilk: false
+            }
+        ];
+
+        // State
+        let activeCategory = 'all';
+        let cart = []; // { key, id, name, size, milk, unitPrice, qty }
+        let currentItem = null;
+        let selSize = 'Orta';
+        let selSizeExtra = 0;
+        let selMilk = 'Normal';
+        let selMilkExtra = 0;
+        let selQty = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStories();
+            renderCategories();
+            renderMenuGrid();
+            lucide.createIcons();
+        });
+
+        function renderStories() {
+            const strip = document.getElementById('storyStrip');
+            const featured = MENU_ITEMS.filter(i => i.featured);
+            strip.innerHTML = featured.map(item => `
+                <button onclick="openItemModal(${item.id})"
+                    class="snap-start shrink-0 w-[235px] sm:w-[260px] h-[148px] rounded-2xl overflow-hidden relative text-left group shadow-sm active:scale-[0.98] transition"
+                    style="background: ${item.gradient};">
+                    <img src="${item.img}" alt="${item.name}" loading="lazy"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+                    <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-luuq text-white">
+                        ${item.badge || 'İmza'}
+                    </span>
+                    <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
+                        <div class="min-w-0">
+                            <p class="font-display font-bold text-sm leading-tight truncate">${item.name}</p>
+                            <p class="text-[11px] text-white/80 truncate mt-0.5">${item.note}</p>
+                        </div>
+                        <span class="font-display font-bold text-xs bg-white/20 backdrop-blur-md px-2 py-1 rounded-lg shrink-0">${item.price} ₺</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function renderCategories() {
+            const nav = document.getElementById('categoryPills');
+            nav.innerHTML = CATEGORIES.map(cat => {
+                const active = cat.id === activeCategory;
+                return `
+                    <button onclick="selectCategory('${cat.id}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 active:scale-95
+                        ${active
+                            ? 'bg-ink text-white shadow-sm'
+                            : 'bg-transparent text-taupe hover:text-ink hover:bg-hairline/60'}">
+                        ${cat.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(id) {
+            activeCategory = id;
+            renderCategories();
+            renderMenuGrid();
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById('menuGrid');
+            const title = document.getElementById('gridTitle');
+            const count = document.getElementById('gridCount');
+
+            const cat = CATEGORIES.find(c => c.id === activeCategory);
+            const items = activeCategory === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
+
+            title.textContent = cat.id === 'all' ? 'Tüm Menü' : cat.name;
+            count.textContent = `${items.length} ürün`;
+
+            grid.innerHTML = items.map(item => `
+                <article onclick="openItemModal(${item.id})"
+                    class="menu-card bg-surface border border-hairline rounded-2xl p-2 flex flex-col cursor-pointer">
+                    <!-- Top 4:3 Visual Area -->
+                    <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shrink-0"
+                         style="background: ${item.gradient};">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover">
+                        ${item.badge ? `
+                            <span class="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs
+                                ${item.badge === 'İmza' ? 'bg-luuq text-white' : 'bg-white/95 text-ink'}">
+                                ${item.badge}
+                            </span>` : ''}
+                    </div>
+
+                    <!-- Bottom Compact Info -->
+                    <div class="flex-1 flex flex-col justify-between pt-2.5 px-1 pb-1">
+                        <div>
+                            <h4 class="font-display font-bold text-[13px] sm:text-sm text-ink leading-snug line-clamp-1">${item.name}</h4>
+                            <p class="text-[11px] text-taupe leading-snug line-clamp-1 mt-0.5">${item.note}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="font-display font-extrabold text-[14px] text-luuq">${item.price} ₺</span>
+                            <button type="button" onclick="event.stopPropagation(); quickAdd(${item.id})" aria-label="${item.name} ekle"
+                                class="w-8 h-8 rounded-full bg-canvas hover:bg-ink text-ink hover:text-white border border-hairline hover:border-ink flex items-center justify-center transition active:scale-90">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function quickAdd(id) {
+            const item = MENU_ITEMS.find(i => i.id === id);
+            if (!item) return;
+            pushToCart(item, item.hasSize ? 'Orta' : null, 0, item.hasMilk ? 'Normal' : null, 0, 1);
+            showToast(`${item.name} eklendi`);
+        }
+
+        // Product Detail Modal
+        function openItemModal(id) {
+            const item = MENU_ITEMS.find(i => i.id === id);
+            if (!item) return;
+            currentItem = item;
+            selSize = 'Orta';
+            selSizeExtra = 0;
+            selMilk = item.hasMilk ? 'Normal' : null;
+            selMilkExtra = 0;
+            selQty = 1;
+
+            const hero = document.getElementById('modalHero');
+            hero.style.background = item.gradient;
+            document.getElementById('modalHeroArt').innerHTML = `
+                <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+            `;
+
+            document.getElementById('modalBadge').innerHTML = item.badge
+                ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badge === 'İmza' ? 'bg-luuq text-white' : 'bg-white text-ink'}">${item.badge}</span>`
+                : '';
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalNote').textContent = item.note;
+            document.getElementById('modalBasePrice').textContent = `${item.price} ₺`;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalCalorie').textContent = item.calorie;
+            document.getElementById('modalAllergen').textContent = item.allergen;
+
+            document.getElementById('sizeGroup').classList.toggle('hidden', !item.hasSize);
+            document.getElementById('milkGroup').classList.toggle('hidden', !item.hasMilk);
+
+            updateModalUI();
+            document.getElementById('itemModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeItemModal() {
+            document.getElementById('itemModal').classList.add('hidden');
+        }
+
+        function selectSize(size, extra) {
+            selSize = size;
+            selSizeExtra = extra;
+            updateModalUI();
+        }
+
+        function selectMilk(milk, extra) {
+            selMilk = milk;
+            selMilkExtra = extra;
+            updateModalUI();
+        }
+
+        function changeQty(delta) {
+            selQty = Math.max(1, selQty + delta);
+            updateModalUI();
+        }
+
+        function updateModalUI() {
+            if (!currentItem) return;
+            const sizeExtras = { 'Küçük': -10, 'Orta': 0, 'Büyük': 25 };
+            document.querySelectorAll('.size-chip').forEach(btn => {
+                const s = btn.getAttribute('data-size');
+                const active = s === selSize;
+                const ex = sizeExtras[s];
+                btn.innerHTML = `${s} <span class="block text-[10px] opacity-75">${ex === 0 ? 'Standart' : (ex > 0 ? `+${ex} ₺` : `${ex} ₺`)}</span>`;
+                btn.className = `size-chip py-2 px-2 rounded-xl border text-xs font-semibold transition text-center ${
+                    active ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-hairline hover:border-taupe/50'
+                }`;
+            });
+
+            const milkExtras = { 'Normal': 0, 'Yulaf': 25, 'Badem': 25, 'Laktozsuz': 15 };
+            document.querySelectorAll('.milk-chip').forEach(btn => {
+                const m = btn.getAttribute('data-milk');
+                const active = m === selMilk;
+                const ex = milkExtras[m];
+                btn.innerHTML = `${m} <span class="block text-[10px] opacity-75">${ex === 0 ? 'Ücretsiz' : `+${ex} ₺`}</span>`;
+                btn.className = `milk-chip py-2 px-2 rounded-xl border text-[11px] font-semibold transition text-center ${
+                    active ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-hairline hover:border-taupe/50'
+                }`;
+            });
+
+            const unit = currentItem.price + (currentItem.hasSize ? selSizeExtra : 0) + (currentItem.hasMilk ? selMilkExtra : 0);
+            document.getElementById('modalQty').textContent = selQty;
+            document.getElementById('modalTotalPrice').textContent = `· ${unit * selQty} ₺`;
+        }
+
+        function addModalToCart() {
+            if (!currentItem) return;
+            pushToCart(
+                currentItem,
+                currentItem.hasSize ? selSize : null,
+                currentItem.hasSize ? selSizeExtra : 0,
+                currentItem.hasMilk ? selMilk : null,
+                currentItem.hasMilk ? selMilkExtra : 0,
+                selQty
+            );
+            showToast(`${selQty}x ${currentItem.name} eklendi`);
+            closeItemModal();
+        }
+
+        function pushToCart(item, size, sizeExtra, milk, milkExtra, qty) {
+            const key = `${item.id}_${size || 'std'}_${milk || 'none'}`;
+            const unitPrice = item.price + sizeExtra + milkExtra;
+            const found = cart.find(c => c.key === key);
+            if (found) found.qty += qty;
+            else cart.push({ key, id: item.id, name: item.name, size, milk, unitPrice, qty });
+            updateDockBadge();
+        }
+
+        function updateDockBadge() {
+            const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+            const badge = document.getElementById('dockCartBadge');
+            badge.textContent = totalQty;
+            badge.classList.toggle('hidden', totalQty === 0);
+        }
+
+        // Cart Drawer
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById('cartDrawer').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.add('hidden');
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            const totalEl = document.getElementById('cartTotal');
+            if (cart.length === 0) {
+                list.innerHTML = `<p class="text-sm text-taupe text-center py-10">Listeniz henüz boş. Menüden ürün ekleyebilirsiniz.</p>`;
+                totalEl.textContent = '0 ₺';
+                return;
+            }
+            let total = 0;
+            list.innerHTML = cart.map((c, idx) => {
+                total += c.unitPrice * c.qty;
+                const opts = [c.size, c.milk].filter(Boolean).join(' · ');
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-canvas border border-hairline rounded-2xl p-3">
+                        <div class="min-w-0">
+                            <p class="font-display font-bold text-sm text-ink truncate">${c.name}</p>
+                            ${opts ? `<p class="text-[11px] text-taupe truncate">${opts}</p>` : ''}
+                            <p class="text-xs font-bold text-luuq mt-0.5">${c.unitPrice * c.qty} ₺</p>
+                        </div>
+                        <div class="flex items-center gap-1 bg-surface border border-hairline rounded-xl p-1 shrink-0">
+                            <button onclick="updateCartItem(${idx}, -1)" class="w-7 h-7 rounded-lg flex items-center justify-center text-ink hover:bg-canvas">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
+                            <button onclick="updateCartItem(${idx}, 1)" class="w-7 h-7 rounded-lg flex items-center justify-center text-ink hover:bg-canvas">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            totalEl.textContent = `${total} ₺`;
+            lucide.createIcons();
+        }
+
+        function updateCartItem(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateDockBadge();
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateDockBadge();
+            renderCart();
+            showToast('Liste temizlendi');
+        }
+
+        function copyCartNote() {
+            if (cart.length === 0) return;
+            const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+            const lines = cart.map(c => {
+                const opts = [c.size, c.milk].filter(Boolean).join(', ');
+                return `• ${c.qty}x ${c.name}${opts ? ` (${opts})` : ''} - ${c.unitPrice * c.qty} ₺`;
+            });
+            copyText(`LUUQ Masa Notu:\n${lines.join('\n')}\nToplam: ${total} ₺`);
+            showToast('Masa notu kopyalandı');
+        }
+
+        // Search Overlay
+        function openSearchOverlay() {
+            document.getElementById('searchOverlay').classList.remove('hidden');
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            handleSearch('');
+            setTimeout(() => input.focus(), 60);
+            lucide.createIcons();
+        }
+
+        function closeSearchOverlay() {
+            document.getElementById('searchOverlay').classList.add('hidden');
+        }
+
+        function handleSearch(query) {
+            const q = query.trim().toLowerCase();
+            const meta = document.getElementById('searchMeta');
+            const res = document.getElementById('searchResults');
+            const matches = q
+                ? MENU_ITEMS.filter(i => i.name.toLowerCase().includes(q) || i.note.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q))
+                : MENU_ITEMS.filter(i => i.featured);
+
+            meta.textContent = q ? `${matches.length} sonuç bulundu` : 'Öne çıkan öneriler';
+
+            if (matches.length === 0) {
+                res.innerHTML = `<p class="text-sm text-taupe col-span-full py-6 text-center">Aramanızla eşleşen ürün bulunamadı.</p>`;
+                return;
+            }
+
+            res.innerHTML = matches.map(item => `
+                <button onclick="closeSearchOverlay(); openItemModal(${item.id})"
+                    class="flex items-center gap-3 bg-surface border border-hairline rounded-2xl p-2.5 text-left hover:border-taupe/40 transition active:scale-[0.98]">
+                    <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0" style="background: ${item.gradient};">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-display font-bold text-sm text-ink truncate">${item.name}</p>
+                        <p class="text-[11px] text-taupe truncate">${item.note}</p>
+                    </div>
+                    <span class="font-display font-extrabold text-sm text-luuq pr-1 shrink-0">${item.price} ₺</span>
+                </button>
+            `).join('');
+        }
+
+        // Wi-Fi Modal
+        function openWifiModal() {
+            document.getElementById('wifiModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeWifiModal() {
+            document.getElementById('wifiModal').classList.add('hidden');
+        }
+        function copyWifi() {
+            copyText(document.getElementById('wifiPass').textContent);
+            showToast('Wi-Fi şifresi kopyalandı');
+        }
+
+        // Helpers
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function closeOnBackdrop(e, id) {
+            if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+        }
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('hidden');
+            lucide.createIcons();
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2000);
+        }
+    </script>
+</body>
+</html>
